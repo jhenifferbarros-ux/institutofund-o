@@ -210,6 +210,38 @@
         .cartinha-ativa-anim {
             animation: cardFlipIn 0.28s ease-out;
         }
+
+        /* Trava absoluta para as fotos dos artistas na aba "A Voz que Movimenta a CENA" */
+        .artista-foto-frame {
+            position: relative;
+            width: 9rem;
+            height: 12rem;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 0.75rem;
+            padding: 4px;
+            background-color: #f4f1ea;
+            border: 1px solid #0b0b0b;
+        }
+
+        .artista-foto-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+
+        .artista-foto-img {
+            position: absolute;
+            inset: 0;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            object-fit: cover !important;
+            object-position: center 15% !important;
+            display: block;
+        }
     </style>
 </head>
 <body class="font-grotesk urban-grain text-[#f4f1ea] antialiased selection:bg-[#d4a13b] selection:text-[#0b0b0b]">
@@ -677,10 +709,10 @@
 
                     <!-- CARD 1: SANTOS (Roxo Ameixa Fosco #644482) -->
                     <article class="organic-blob-1 overflow-hidden border border-[#f4f1ea]/18 bg-gradient-to-r from-[#2c1d3b] via-[#4a3261] to-[#644482] stencil-pattern p-4 sm:p-6">
-                        <div class="flex flex-col sm:flex-row items-center sm:items-stretch gap-4 sm:gap-6">
-                            <div class="w-36 sm:w-32 md:w-36 aspect-[3/4] shrink-0 rounded-xl p-1 bg-[#f4f1ea] border border-[#0b0b0b]">
-                                <div class="w-full h-full rounded-lg overflow-hidden relative bg-[#2c1d3b] flex items-center justify-center">
-                                    <img src="https://i.postimg.cc/2yR1tCqD/IMG-4133-JPG.jpg" alt="SANTOS — Artista de Itapevi que Apoia a Causa" loading="eager" decoding="async" class="w-full h-full object-cover object-top" onerror="fallbackCardArtista(this, 'SANTOS')">
+                        <div class="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6">
+                            <div class="artista-foto-frame">
+                                <div class="artista-foto-inner bg-[#2c1d3b]">
+                                    <img src="https://i.postimg.cc/2yR1tCqD/IMG-4133-JPG.jpg" alt="SANTOS — Artista de Itapevi que Apoia a Causa" loading="eager" decoding="async" referrerpolicy="no-referrer" class="artista-foto-img" onerror="fallbackCardArtista(this, 'SANTOS')">
                                     <div class="absolute bottom-2 inset-x-2 bg-[#d4a13b] text-[#0b0b0b] font-anton text-sm sm:text-base tracking-widest text-center py-0.5 rounded z-10">
                                         SANTOS
                                     </div>
@@ -732,10 +764,10 @@
 
                     <!-- CARD 2: RCP (Terracota Fosco #c25934) -->
                     <article class="organic-blob-2 overflow-hidden border border-[#f4f1ea]/18 bg-gradient-to-r from-[#562414] via-[#8f3f24] to-[#c25934] stencil-pattern p-4 sm:p-6">
-                        <div class="flex flex-col sm:flex-row items-center sm:items-stretch gap-4 sm:gap-6">
-                            <div class="w-36 sm:w-32 md:w-36 aspect-[3/4] shrink-0 rounded-xl p-1 bg-[#f4f1ea] border border-[#0b0b0b]">
-                                <div class="w-full h-full rounded-lg overflow-hidden relative bg-[#562414] flex items-center justify-center">
-                                    <img src="https://i.postimg.cc/d17WBjCH/Whats-App-Image-2026-11-18-at-15-37-09.jpg" alt="RCP — Artista de Itapevi que Apoia a Causa" loading="eager" decoding="async" class="w-full h-full object-cover object-top" onerror="fallbackCardArtista(this, 'RCP')">
+                        <div class="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6">
+                            <div class="artista-foto-frame">
+                                <div class="artista-foto-inner bg-[#562414]">
+                                    <img src="https://i.postimg.cc/d17WBjCH/Whats-App-Image-2026-11-18-at-15-37-09.jpg" alt="RCP — Artista de Itapevi que Apoia a Causa" loading="eager" decoding="async" referrerpolicy="no-referrer" class="artista-foto-img" onerror="fallbackCardArtista(this, 'RCP')">
                                     <div class="absolute bottom-2 inset-x-2 bg-[#d4a13b] text-[#0b0b0b] font-anton text-sm sm:text-base tracking-widest text-center py-0.5 rounded z-10">
                                         RCP
                                     </div>
@@ -787,10 +819,10 @@
 
                     <!-- CARD 3: VP7 (Vermelho Tijolo Fosco #a63a3a) -->
                     <article class="organic-blob-1 overflow-hidden border border-[#f4f1ea]/18 bg-gradient-to-r from-[#4b1a1a] via-[#7a2b2b] to-[#a63a3a] stencil-pattern p-4 sm:p-6">
-                        <div class="flex flex-col sm:flex-row items-center sm:items-stretch gap-4 sm:gap-6">
-                            <div class="w-36 sm:w-32 md:w-36 aspect-[3/4] shrink-0 rounded-xl p-1 bg-[#f4f1ea] border border-[#0b0b0b]">
-                                <div class="w-full h-full rounded-lg overflow-hidden relative bg-[#4b1a1a] flex items-center justify-center">
-                                    <img src="https://i.postimg.cc/6qt9Rq2p/Whats-App-Image-2026-11-18-at-15-32-03.jpg" alt="VP7 — Artista de Itapevi que Apoia a Causa" loading="eager" decoding="async" class="w-full h-full object-cover object-top" onerror="fallbackCardArtista(this, 'VP7')">
+                        <div class="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6">
+                            <div class="artista-foto-frame">
+                                <div class="artista-foto-inner bg-[#4b1a1a]">
+                                    <img src="vp7.jpeg" alt="VP7 — Artista de Itapevi que Apoia a Causa" loading="eager" decoding="async" referrerpolicy="no-referrer" style="object-position: center 22% !important;" class="artista-foto-img" onerror="this.onerror=function(){fallbackCardArtista(this, 'VP7');};this.src='https://i.postimg.cc/6qt9Rq2p/Whats-App-Image-2026-11-18-at-15-32-03.jpg';">
                                     <div class="absolute bottom-2 inset-x-2 bg-[#d4a13b] text-[#0b0b0b] font-anton text-sm sm:text-base tracking-widest text-center py-0.5 rounded z-10">
                                         VP7
                                     </div>
@@ -973,7 +1005,7 @@
                 <div class="rounded-2xl overflow-hidden bg-[#131313] border border-[#f4f1ea]/15 grid grid-cols-1 md:grid-cols-12">
                     <a href="https://www.instagram.com/institutofundao?hvrq=aXl5YjVzeTgzMHpy" target="_blank" rel="noopener noreferrer" aria-label="Abrir perfil oficial @institutofundao no Instagram" class="md:col-span-6 p-3 sm:p-4 bg-[#0b0b0b] grid grid-cols-3 gap-2.5 group/flyers">
                         <div class="aspect-[3/4] rounded-lg overflow-hidden relative border border-[#f4f1ea]/15 group-hover/flyers:border-[#d4a13b] transition-colors bg-[#2c1d3b]">
-                            <img src="https://i.postimg.cc/2yR1tCqD/IMG-4133-JPG.jpg" alt="Flyer SANTOS" loading="lazy" decoding="async" class="w-full h-full object-cover object-top opacity-85 group-hover/flyers:scale-105 transition-transform duration-500" onerror="this.style.display='none'">
+                            <img src="https://i.postimg.cc/2yR1tCqD/IMG-4133-JPG.jpg" alt="Flyer SANTOS" loading="lazy" decoding="async" class="block w-full h-full object-cover object-top opacity-85 group-hover/flyers:scale-105 transition-transform duration-500" onerror="this.style.display='none'">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-transparent to-[#644482]/50 p-2 flex flex-col justify-between">
                                 <span class="font-anton text-xs text-[#d4a13b] tracking-wider">FUNDÃO #01</span>
                                 <span class="font-anton text-base text-[#f4f1ea] leading-none">SANTOS</span>
@@ -981,7 +1013,7 @@
                         </div>
 
                         <div class="aspect-[3/4] rounded-lg overflow-hidden relative border border-[#f4f1ea]/15 group-hover/flyers:border-[#d4a13b] transition-colors bg-[#562414]">
-                            <img src="https://i.postimg.cc/d17WBjCH/Whats-App-Image-2026-11-18-at-15-37-09.jpg" alt="Flyer RCP" loading="lazy" decoding="async" class="w-full h-full object-cover object-top opacity-85 group-hover/flyers:scale-105 transition-transform duration-500" onerror="this.style.display='none'">
+                            <img src="https://i.postimg.cc/d17WBjCH/Whats-App-Image-2026-11-18-at-15-37-09.jpg" alt="Flyer RCP" loading="lazy" decoding="async" class="block w-full h-full object-cover object-top opacity-85 group-hover/flyers:scale-105 transition-transform duration-500" onerror="this.style.display='none'">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-transparent to-[#c25934]/50 p-2 flex flex-col justify-between">
                                 <span class="font-anton text-xs text-[#d4a13b] tracking-wider">CENA ITAPEVI</span>
                                 <span class="font-anton text-base text-[#f4f1ea] leading-none">RCP</span>
@@ -989,7 +1021,7 @@
                         </div>
 
                         <div class="aspect-[3/4] rounded-lg overflow-hidden relative border border-[#f4f1ea]/15 group-hover/flyers:border-[#d4a13b] transition-colors bg-[#4b1a1a]">
-                            <img src="https://i.postimg.cc/6qt9Rq2p/Whats-App-Image-2026-11-18-at-15-32-03.jpg" alt="Flyer VP7" loading="lazy" decoding="async" class="w-full h-full object-cover object-top opacity-85 group-hover/flyers:scale-105 transition-transform duration-500" onerror="this.style.display='none'">
+                            <img src="vp7.jpeg" alt="Flyer VP7" loading="lazy" decoding="async" style="object-position: center 22%;" class="block w-full h-full object-cover opacity-85 group-hover/flyers:scale-105 transition-transform duration-500" onerror="this.onerror=function(){this.style.display='none';};this.src='https://i.postimg.cc/6qt9Rq2p/Whats-App-Image-2026-11-18-at-15-32-03.jpg';">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-transparent to-[#a63a3a]/50 p-2 flex flex-col justify-between">
                                 <span class="font-anton text-xs text-[#d4a13b] tracking-wider">ARENA OESTE</span>
                                 <span class="font-anton text-base text-[#f4f1ea] leading-none">VP7</span>
@@ -1040,23 +1072,145 @@
                     </div>
                 </div>
 
-                <!-- Barra de Parceiros -->
+                <!-- Barra de Parceiros Oficiais -->
                 <div class="mt-10 pt-8 border-t border-[#f4f1ea]/12">
-                    <span class="block text-xs font-extrabold uppercase tracking-widest text-[#b5b0a6] mb-4">
-                        Parceiros & Rede de Apoio
-                    </span>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-                        <div class="p-4 rounded-xl bg-[#131313] border border-[#f4f1ea]/12 flex items-center gap-3">
-                            <span class="w-2.5 h-2.5 rounded-full bg-[#325d88] shrink-0"></span>
-                            <span class="text-xs sm:text-sm font-extrabold text-[#f4f1ea] uppercase tracking-wide">Escritório Paiva Advogados</span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                        <span class="block text-xs font-extrabold uppercase tracking-widest text-[#d4a13b]">
+                            Parceiros Oficiais &amp; Rede de Apoio
+                        </span>
+                        <span class="text-[11px] font-semibold text-[#b5b0a6]">
+                            Marcas que fortalecem o Instituto Fundão
+                        </span>
+                    </div>
+
+                    <!-- Cards Oficiais das 3 Parcerias (Ouro Records • LaMafia Pub • Need For Meeting) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Parceria 1: OURO RECORDS (Chase Ouro) -->
+                        <div class="rounded-2xl bg-[#131313] border border-[#f4f1ea]/15 hover:border-[#d4a13b]/70 transition-colors overflow-hidden flex flex-col">
+                            <div class="h-40 sm:h-44 p-3 bg-[#14110c] flex items-center justify-center overflow-hidden relative">
+                                <img src="ouro-records.jpeg"
+                                     alt="Logo Ouro Records - Chase Ouro"
+                                     loading="lazy"
+                                     decoding="async"
+                                     class="max-h-full max-w-full w-auto h-auto object-contain rounded-lg relative z-10"
+                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                <!-- Logo Vetorial Fiel Ouro Records (exibida automaticamente se o arquivo local não estiver na pasta) -->
+                                <svg viewBox="0 0 360 220" class="hidden w-full h-full max-h-36 object-contain" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Ouro Records">
+                                    <defs>
+                                        <radialGradient id="ouroHalo" cx="50%" cy="22%" r="65%">
+                                            <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.95"/>
+                                            <stop offset="40%" stop-color="#c9a86a" stop-opacity="0.45"/>
+                                            <stop offset="85%" stop-color="#221e18" stop-opacity="0.95"/>
+                                            <stop offset="100%" stop-color="#14110c" stop-opacity="1"/>
+                                        </radialGradient>
+                                        <linearGradient id="ouroMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#fff4c4"/>
+                                            <stop offset="35%" stop-color="#d8b56c"/>
+                                            <stop offset="65%" stop-color="#9e7b3b"/>
+                                            <stop offset="100%" stop-color="#f2dc9b"/>
+                                        </linearGradient>
+                                        <filter id="ouroShadow" x="-15%" y="-15%" width="130%" height="130%">
+                                            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.75"/>
+                                        </filter>
+                                    </defs>
+                                    <circle cx="180" cy="110" r="98" fill="url(#ouroHalo)" stroke="url(#ouroMetal)" stroke-width="2.5"/>
+                                    <!-- Anel de Diamante Dourado -->
+                                    <ellipse cx="180" cy="122" rx="58" ry="52" fill="none" stroke="url(#ouroMetal)" stroke-width="11" filter="url(#ouroShadow)"/>
+                                    <polygon points="154,56 180,44 206,56 214,76 180,90 146,76" fill="url(#ouroMetal)" stroke="#4a3717" stroke-width="2" filter="url(#ouroShadow)"/>
+                                    <polygon points="164,60 180,52 196,60 198,72 180,80 162,72" fill="#fff7d6" opacity="0.82"/>
+                                    <!-- Gotas de Ouro -->
+                                    <circle cx="212" cy="92" r="4" fill="url(#ouroMetal)"/>
+                                    <circle cx="220" cy="100" r="3" fill="url(#ouroMetal)"/>
+                                    <circle cx="204" cy="99" r="2.8" fill="url(#ouroMetal)"/>
+                                    <!-- Tipografia Ouro Records -->
+                                    <text x="180" y="132" text-anchor="middle" fill="url(#ouroMetal)" stroke="#2b1e0a" stroke-width="1.2" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-style="italic" font-weight="700" filter="url(#ouroShadow)">Ouro Records</text>
+                                    <!-- Traço Dourado -->
+                                    <path d="M36 146 Q180 132 324 146 Q336 144 338 130 Q332 148 318 152 Q180 140 36 146 Z" fill="url(#ouroMetal)" filter="url(#ouroShadow)"/>
+                                </svg>
+                            </div>
+                            <div class="px-4 py-3 border-t border-[#f4f1ea]/10 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#d4a13b] shrink-0"></span>
+                                    <div class="min-w-0">
+                                        <span class="block text-xs sm:text-sm font-extrabold text-[#f4f1ea] uppercase tracking-wide truncate">Ouro Records</span>
+                                        <span class="block text-[10px] font-bold text-[#d4a13b] uppercase tracking-wider truncate">Chase Ouro</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="p-4 rounded-xl bg-[#131313] border border-[#f4f1ea]/12 flex items-center gap-3">
-                            <span class="w-2.5 h-2.5 rounded-full bg-[#d4a13b] shrink-0"></span>
-                            <span class="text-xs sm:text-sm font-extrabold text-[#f4f1ea] uppercase tracking-wide">Coletivos Culturais de Itapevi</span>
+
+                        <!-- Parceria 2: LAMAFIA PUB -->
+                        <div class="rounded-2xl bg-[#131313] border border-[#f4f1ea]/15 hover:border-[#c25934]/70 transition-colors overflow-hidden flex flex-col">
+                            <div class="h-40 sm:h-44 p-3 bg-[#ffffff] flex items-center justify-center overflow-hidden relative">
+                                <img src="lamafia-pub.jpeg"
+                                     alt="Logo LaMafia Pub"
+                                     loading="lazy"
+                                     decoding="async"
+                                     class="max-h-full max-w-full w-auto h-auto object-contain relative z-10"
+                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                <!-- Logo Vetorial Fiel LaMafia Pub (exibida automaticamente se o arquivo local não estiver na pasta) -->
+                                <svg viewBox="0 0 320 220" class="hidden w-full h-full max-h-36 object-contain" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo LaMafia Pub">
+                                    <!-- Silhueta / Balaclava -->
+                                    <path d="M58 142 C60 112 95 98 124 94 L124 64 C124 38 140 24 160 24 C180 24 196 38 196 64 L196 94 C225 98 260 112 262 142 Z" fill="#0b0b0b"/>
+                                    <!-- Recorte dos Olhos -->
+                                    <path d="M133 56 Q160 66 187 56 Q186 73 160 72 Q134 73 133 56 Z" fill="#c98e5b" stroke="#0b0b0b" stroke-width="2"/>
+                                    <ellipse cx="147" cy="63" rx="6" ry="3.2" fill="#f4f1ea"/>
+                                    <circle cx="148" cy="63" r="2.2" fill="#0b0b0b"/>
+                                    <ellipse cx="173" cy="63" rx="6" ry="3.2" fill="#f4f1ea"/>
+                                    <circle cx="172" cy="63" r="2.2" fill="#0b0b0b"/>
+                                    <path d="M137 57 L156 61 M183 57 L164 61" stroke="#0b0b0b" stroke-width="2.6" stroke-linecap="round"/>
+                                    <!-- Espetinho (Esquerda) -->
+                                    <line x1="78" y1="30" x2="90" y2="122" stroke="#5c3317" stroke-width="3.5" stroke-linecap="round"/>
+                                    <ellipse cx="81" cy="52" rx="11" ry="8" fill="#5e1f0e" stroke="#0b0b0b" stroke-width="2"/>
+                                    <ellipse cx="83" cy="67" rx="11" ry="8" fill="#6b2511" stroke="#0b0b0b" stroke-width="2"/>
+                                    <ellipse cx="85" cy="82" rx="11" ry="8" fill="#5e1f0e" stroke="#0b0b0b" stroke-width="2"/>
+                                    <!-- Mão Esquerda -->
+                                    <rect x="74" y="96" width="26" height="30" rx="8" fill="#c98e5b" stroke="#0b0b0b" stroke-width="2.5"/>
+                                    <!-- Caneca de Chopp (Direita) -->
+                                    <rect x="200" y="74" width="44" height="54" rx="5" fill="#d99a26" stroke="#0b0b0b" stroke-width="2.5"/>
+                                    <rect x="206" y="84" width="8" height="36" rx="3" fill="#f0c15a" opacity="0.7"/>
+                                    <rect x="219" y="84" width="8" height="36" rx="3" fill="#f0c15a" opacity="0.55"/>
+                                    <!-- Espuma -->
+                                    <path d="M196 76 C196 64 208 62 214 66 C220 58 234 60 238 66 C246 64 250 72 246 78 Z" fill="#f3ebd8" stroke="#0b0b0b" stroke-width="2.2"/>
+                                    <!-- Mão Direita -->
+                                    <rect x="236" y="86" width="24" height="32" rx="8" fill="#c98e5b" stroke="#0b0b0b" stroke-width="2.5"/>
+                                    <!-- Tipografia LAMAFIA PUB -->
+                                    <rect x="44" y="130" width="232" height="44" rx="10" fill="#0b0b0b"/>
+                                    <rect x="108" y="168" width="104" height="36" rx="10" fill="#0b0b0b"/>
+                                    <text x="160" y="163" text-anchor="middle" fill="#e5d6b3" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="900" letter-spacing="1.5">LAMAFIA</text>
+                                    <text x="160" y="196" text-anchor="middle" fill="#e5d6b3" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="900" letter-spacing="2">PUB</text>
+                                </svg>
+                            </div>
+                            <div class="px-4 py-3 border-t border-[#f4f1ea]/10 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#c25934] shrink-0"></span>
+                                    <div class="min-w-0">
+                                        <span class="block text-xs sm:text-sm font-extrabold text-[#f4f1ea] uppercase tracking-wide truncate">LaMafia Pub</span>
+                                        <span class="block text-[10px] font-bold text-[#b5b0a6] uppercase tracking-wider truncate">Parceiro Oficial</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="p-4 rounded-xl bg-[#131313] border border-[#f4f1ea]/12 flex items-center gap-3">
-                            <span class="w-2.5 h-2.5 rounded-full bg-[#3c6e47] shrink-0"></span>
-                            <span class="text-xs sm:text-sm font-extrabold text-[#f4f1ea] uppercase tracking-wide">Lideranças Comunitárias</span>
+
+                        <!-- Parceria 3: NEED FOR MEETING -->
+                        <div class="rounded-2xl bg-[#131313] border border-[#f4f1ea]/15 hover:border-[#325d88]/80 transition-colors overflow-hidden flex flex-col">
+                            <div class="h-40 sm:h-44 p-4 bg-[#151c28] flex items-center justify-center overflow-hidden">
+                                <svg viewBox="0 0 420 130" class="max-h-24 w-auto max-w-full" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Need For Meeting">
+                                    <path d="M122 14 H304 L293 37 H395 L344 82 L352 108 H38 L66 49 L56 32 H112 L122 14 Z" fill="#151c28" stroke="#f4f1ea" stroke-width="4" stroke-linejoin="miter"/>
+                                    <text x="210" y="42" text-anchor="middle" fill="#f4f1ea" font-family="'Anton', 'Space Grotesk', sans-serif" font-size="24" font-style="italic" font-weight="800" letter-spacing="3">NEED FOR</text>
+                                    <text x="206" y="92" text-anchor="middle" fill="#f4f1ea" font-family="'Anton', 'Space Grotesk', sans-serif" font-size="52" font-style="italic" font-weight="900" letter-spacing="4">MEETING</text>
+                                    <path d="M148 98 H292" stroke="#f4f1ea" stroke-width="3.5" stroke-linecap="square"/>
+                                </svg>
+                            </div>
+                            <div class="px-4 py-3 border-t border-[#f4f1ea]/10 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#325d88] shrink-0"></span>
+                                    <div class="min-w-0">
+                                        <span class="block text-xs sm:text-sm font-extrabold text-[#f4f1ea] uppercase tracking-wide truncate">Need For Meeting</span>
+                                        <span class="block text-[10px] font-bold text-[#b5b0a6] uppercase tracking-wider truncate">Parceiro Oficial</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1657,7 +1811,7 @@
             imgEl.onerror = null;
             imgEl.style.display = 'none';
             const badge = document.createElement('div');
-            badge.className = 'flex flex-col items-center justify-center text-center px-2 pb-6 select-none';
+            badge.className = 'absolute inset-0 flex flex-col items-center justify-center text-center px-2 pb-6 select-none';
             badge.innerHTML = `<span class="font-anton text-2xl tracking-widest text-[#d4a13b]">${nome.slice(0, 3)}</span><span class="text-[9px] font-bold uppercase tracking-widest text-[#f4f1ea]/70 mt-0.5">ITAPEVI</span>`;
             imgEl.parentElement.appendChild(badge);
         }
