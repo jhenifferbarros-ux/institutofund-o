@@ -445,7 +445,7 @@
 
                         <div class="flex flex-wrap items-center gap-3 sm:gap-4">
                             <a href="#natal-fundao" class="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-full bg-[#3c6e47] hover:bg-[#2f5838] text-[#f4f1ea] border border-[#6cb37b]/50 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors">
-                                <span>🎄 Adotar uma Cartinha</span>
+                                <span>🎄 Adotar Cartinhas Restantes</span>
                                 <span>↓</span>
                             </a>
                             <a href="#contato" onclick="ativarAba('doar')" class="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-full bg-[#d4a13b] hover:bg-[#be8e30] text-[#0b0b0b] font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors">
@@ -562,6 +562,7 @@
 
         <!-- =====================================================================
              3.5. DESTAQUE DE CARA NO TOPO: NATAL NA QUEBRADA FUNDÃO • CARTINHAS
+                  (PRIORIDADE AUTOMÁTICA PARA AS CARTINHAS QUE FALTAM)
         ====================================================================== -->
         <section id="natal-fundao" class="w-full pt-2 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 scroll-mt-24">
             <div class="max-w-6xl mx-auto">
@@ -570,14 +571,19 @@
                     <!-- Cabeçalho Compacto + Termômetro na Mesma Faixa -->
                     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 border-b border-[#f4f1ea]/12">
                         <div>
-                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3c6e47]/30 border border-[#3c6e47] text-[#6cb37b] text-[11px] font-extrabold uppercase tracking-widest mb-2.5">
-                                <span>🎄 NATAL NA QUEBRADA FUNDÃO • CARTINHAS</span>
-                            </span>
+                            <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3c6e47]/30 border border-[#3c6e47] text-[#6cb37b] text-[11px] font-extrabold uppercase tracking-widest">
+                                    <span>🎄 NATAL NA QUEBRADA FUNDÃO • RETA FINAL</span>
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#c25934]/25 border border-[#c25934] text-[#e07b58] text-[11px] font-extrabold uppercase tracking-wider">
+                                    <span>🔥 PRIORIDADE: CARTINHAS QUE FALTAM NO TOPO</span>
+                                </span>
+                            </div>
                             <h2 class="font-anton text-3xl sm:text-4xl lg:text-5xl text-[#f4f1ea] uppercase tracking-wide leading-none">
-                                ADOTE UMA <span class="font-marker text-[#d4a13b] grifo-ochre tracking-normal text-[0.86em]">CARTINHA</span>
+                                ADOTE AS CARTINHAS QUE <span class="font-marker text-[#d4a13b] grifo-ochre tracking-normal text-[0.86em]">FALTAM</span>
                             </h2>
                             <p class="text-xs sm:text-sm text-[#b5b0a6] mt-2.5 max-w-xl leading-relaxed">
-                                Clique nas cartinhas ao lado, use as setas ou escolha direto pelo nome abaixo para ler o pedido e apadrinhar uma criança. <strong class="text-[#f4f1ea]">Não precisa ser o item mais caro:</strong> roupas, calçados, brinquedos e outros mimos também fazem a alegria deles!
+                                A maioria das cartinhas já foi apadrinhada! Colocamos as <strong class="text-[#f4f1ea]">crianças que ainda aguardam padrinhos logo no início</strong> para darmos prioridade. <strong class="text-[#d4a13b]">Não precisa ser o item mais caro:</strong> roupas, calçados, brinquedos e outros mimos também fazem a alegria deles!
                             </p>
                         </div>
 
@@ -596,17 +602,17 @@
                         </div>
                     </div>
 
-                    <!-- Barra de Filtros + Controles -->
+                    <!-- Barra de Filtros + Controles (Prioridade nas Disponíveis Primeiro) -->
                     <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" id="filtro-cart-todas" onclick="definirFiltroCartinhas('todas')" class="px-3.5 py-1.5 rounded-full bg-[#d4a13b] text-[#0b0b0b] text-[11px] font-extrabold uppercase tracking-wider cursor-pointer transition-colors">
+                            <button type="button" id="filtro-cart-disponiveis" onclick="definirFiltroCartinhas('disponiveis')" class="px-3.5 py-1.5 rounded-full bg-[#d4a13b] text-[#0b0b0b] text-[11px] font-extrabold uppercase tracking-wider cursor-pointer transition-colors">
+                                🔥 Faltam Apadrinhar (21)
+                            </button>
+                            <button type="button" id="filtro-cart-todas" onclick="definirFiltroCartinhas('todas')" class="px-3.5 py-1.5 rounded-full bg-[#1a1a1a] hover:bg-[#242424] text-[#f4f1ea] border border-[#f4f1ea]/15 text-[11px] font-extrabold uppercase tracking-wider cursor-pointer transition-colors">
                                 Todas (21)
                             </button>
-                            <button type="button" id="filtro-cart-disponiveis" onclick="definirFiltroCartinhas('disponiveis')" class="px-3.5 py-1.5 rounded-full bg-[#1a1a1a] hover:bg-[#242424] text-[#f4f1ea] border border-[#f4f1ea]/15 text-[11px] font-extrabold uppercase tracking-wider cursor-pointer transition-colors">
-                                🟢 Disponíveis (21)
-                            </button>
                             <button type="button" id="filtro-cart-apadrinhadas" onclick="definirFiltroCartinhas('apadrinhadas')" class="px-3.5 py-1.5 rounded-full bg-[#1a1a1a] hover:bg-[#242424] text-[#f4f1ea] border border-[#f4f1ea]/15 text-[11px] font-extrabold uppercase tracking-wider cursor-pointer transition-colors">
-                                ⭐ Apadrinhadas (0)
+                                ⭐ Já Apadrinhadas (0)
                             </button>
                         </div>
 
@@ -639,30 +645,30 @@
                         </div>
                     </div>
 
-                    <!-- Índice Visual Compacto: Disponíveis x Indisponíveis -->
-                    <div class="mt-5 pt-4 border-t border-[#f4f1ea]/10 grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <!-- Lista de Crianças Disponíveis -->
-                        <div class="p-3.5 rounded-xl bg-[#0b0b0b]/60 border border-[#3c6e47]/40">
-                            <div class="flex items-center justify-between gap-2 mb-2.5">
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#6cb37b]">
-                                    🟢 Disponíveis para Apadrinhar
+                    <!-- Índice Visual Compacto: Prioridade (Faltam Apadrinhar) em Destaque no Topo + Já Apadrinhadas Abaixo -->
+                    <div class="mt-5 pt-4 border-t border-[#f4f1ea]/10 space-y-4">
+                        <!-- Lista de Crianças Disponíveis (Prioridade Máxima) -->
+                        <div class="p-4 rounded-xl bg-[#0b0b0b]/80 border-2 border-[#d4a13b]/55">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-[#d4a13b]">
+                                    🔥 PRIORIDADE • Crianças que Ainda Faltam Ser Apadrinhadas (Clique para abrir)
                                 </span>
-                                <span id="qtd-mini-disponiveis" class="px-2 py-0.5 rounded-full bg-[#3c6e47]/30 text-[#6cb37b] text-[10px] font-extrabold">
+                                <span id="qtd-mini-disponiveis" class="px-2.5 py-0.5 rounded-full bg-[#d4a13b] text-[#0b0b0b] text-[11px] font-extrabold">
                                     21
                                 </span>
                             </div>
-                            <div id="lista-mini-disponiveis" class="flex flex-wrap gap-1.5">
+                            <div id="lista-mini-disponiveis" class="flex flex-wrap gap-2">
                                 <!-- Gerado via JS -->
                             </div>
                         </div>
 
                         <!-- Lista de Crianças Já Apadrinhadas (Indisponíveis) -->
-                        <div class="p-3.5 rounded-xl bg-[#0b0b0b]/60 border border-[#f4f1ea]/12">
+                        <div class="p-3.5 rounded-xl bg-[#0b0b0b]/55 border border-[#f4f1ea]/12">
                             <div class="flex items-center justify-between gap-2 mb-2.5">
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#b5b0a6]">
-                                    🔒 Já Apadrinhadas (Indisponíveis)
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#6cb37b]">
+                                    ⭐ Já Apadrinhadas (Concluídas — Obrigado aos Padrinhos!)
                                 </span>
-                                <span id="qtd-mini-indisponiveis" class="px-2 py-0.5 rounded-full bg-[#1a1a1a] text-[#d4a13b] text-[10px] font-extrabold">
+                                <span id="qtd-mini-indisponiveis" class="px-2 py-0.5 rounded-full bg-[#3c6e47]/30 text-[#6cb37b] text-[10px] font-extrabold">
                                     0
                                 </span>
                             </div>
@@ -981,7 +987,7 @@
                                     Batalha de rima, pocket shows com artistas locais, alimentação comunitária, distribuição de brinquedos extras para as outras crianças da comunidade, cestas básicas e apadrinhamento das cartinhas.
                                 </p>
                                 <a href="#natal-fundao" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#d4a13b] hover:bg-[#be8e30] text-[#0b0b0b] font-extrabold text-xs uppercase tracking-wider transition-colors mb-2.5">
-                                    <span>🎁 Adotar uma Cartinha Agora</span>
+                                    <span>🎁 Adotar Cartinhas Restantes</span>
                                     <span>↑</span>
                                 </a>
                                 <a href="#contato" onclick="ativarAba('doar')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1a1a1a] hover:bg-[#242424] border border-[#f4f1ea]/18 text-[#f4f1ea] font-extrabold text-xs uppercase tracking-wider transition-colors">
@@ -1094,7 +1100,7 @@
                                      decoding="async"
                                      class="max-h-full max-w-full w-auto h-auto object-contain rounded-lg relative z-10"
                                      onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                                <!-- Logo Vetorial Fiel Ouro Records (exibida automaticamente se o arquivo local não estiver na pasta) -->
+                                <!-- Logo Vetorial Fiel Ouro Records -->
                                 <svg viewBox="0 0 360 220" class="hidden w-full h-full max-h-36 object-contain" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Ouro Records">
                                     <defs>
                                         <radialGradient id="ouroHalo" cx="50%" cy="22%" r="65%">
@@ -1114,17 +1120,13 @@
                                         </filter>
                                     </defs>
                                     <circle cx="180" cy="110" r="98" fill="url(#ouroHalo)" stroke="url(#ouroMetal)" stroke-width="2.5"/>
-                                    <!-- Anel de Diamante Dourado -->
                                     <ellipse cx="180" cy="122" rx="58" ry="52" fill="none" stroke="url(#ouroMetal)" stroke-width="11" filter="url(#ouroShadow)"/>
                                     <polygon points="154,56 180,44 206,56 214,76 180,90 146,76" fill="url(#ouroMetal)" stroke="#4a3717" stroke-width="2" filter="url(#ouroShadow)"/>
                                     <polygon points="164,60 180,52 196,60 198,72 180,80 162,72" fill="#fff7d6" opacity="0.82"/>
-                                    <!-- Gotas de Ouro -->
                                     <circle cx="212" cy="92" r="4" fill="url(#ouroMetal)"/>
                                     <circle cx="220" cy="100" r="3" fill="url(#ouroMetal)"/>
                                     <circle cx="204" cy="99" r="2.8" fill="url(#ouroMetal)"/>
-                                    <!-- Tipografia Ouro Records -->
                                     <text x="180" y="132" text-anchor="middle" fill="url(#ouroMetal)" stroke="#2b1e0a" stroke-width="1.2" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-style="italic" font-weight="700" filter="url(#ouroShadow)">Ouro Records</text>
-                                    <!-- Traço Dourado -->
                                     <path d="M36 146 Q180 132 324 146 Q336 144 338 130 Q332 148 318 152 Q180 140 36 146 Z" fill="url(#ouroMetal)" filter="url(#ouroShadow)"/>
                                 </svg>
                             </div>
@@ -1148,33 +1150,25 @@
                                      decoding="async"
                                      class="max-h-full max-w-full w-auto h-auto object-contain relative z-10"
                                      onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                                <!-- Logo Vetorial Fiel LaMafia Pub (exibida automaticamente se o arquivo local não estiver na pasta) -->
+                                <!-- Logo Vetorial Fiel LaMafia Pub -->
                                 <svg viewBox="0 0 320 220" class="hidden w-full h-full max-h-36 object-contain" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo LaMafia Pub">
-                                    <!-- Silhueta / Balaclava -->
                                     <path d="M58 142 C60 112 95 98 124 94 L124 64 C124 38 140 24 160 24 C180 24 196 38 196 64 L196 94 C225 98 260 112 262 142 Z" fill="#0b0b0b"/>
-                                    <!-- Recorte dos Olhos -->
                                     <path d="M133 56 Q160 66 187 56 Q186 73 160 72 Q134 73 133 56 Z" fill="#c98e5b" stroke="#0b0b0b" stroke-width="2"/>
                                     <ellipse cx="147" cy="63" rx="6" ry="3.2" fill="#f4f1ea"/>
                                     <circle cx="148" cy="63" r="2.2" fill="#0b0b0b"/>
                                     <ellipse cx="173" cy="63" rx="6" ry="3.2" fill="#f4f1ea"/>
                                     <circle cx="172" cy="63" r="2.2" fill="#0b0b0b"/>
                                     <path d="M137 57 L156 61 M183 57 L164 61" stroke="#0b0b0b" stroke-width="2.6" stroke-linecap="round"/>
-                                    <!-- Espetinho (Esquerda) -->
                                     <line x1="78" y1="30" x2="90" y2="122" stroke="#5c3317" stroke-width="3.5" stroke-linecap="round"/>
                                     <ellipse cx="81" cy="52" rx="11" ry="8" fill="#5e1f0e" stroke="#0b0b0b" stroke-width="2"/>
                                     <ellipse cx="83" cy="67" rx="11" ry="8" fill="#6b2511" stroke="#0b0b0b" stroke-width="2"/>
                                     <ellipse cx="85" cy="82" rx="11" ry="8" fill="#5e1f0e" stroke="#0b0b0b" stroke-width="2"/>
-                                    <!-- Mão Esquerda -->
                                     <rect x="74" y="96" width="26" height="30" rx="8" fill="#c98e5b" stroke="#0b0b0b" stroke-width="2.5"/>
-                                    <!-- Caneca de Chopp (Direita) -->
                                     <rect x="200" y="74" width="44" height="54" rx="5" fill="#d99a26" stroke="#0b0b0b" stroke-width="2.5"/>
                                     <rect x="206" y="84" width="8" height="36" rx="3" fill="#f0c15a" opacity="0.7"/>
                                     <rect x="219" y="84" width="8" height="36" rx="3" fill="#f0c15a" opacity="0.55"/>
-                                    <!-- Espuma -->
                                     <path d="M196 76 C196 64 208 62 214 66 C220 58 234 60 238 66 C246 64 250 72 246 78 Z" fill="#f3ebd8" stroke="#0b0b0b" stroke-width="2.2"/>
-                                    <!-- Mão Direita -->
                                     <rect x="236" y="86" width="24" height="32" rx="8" fill="#c98e5b" stroke="#0b0b0b" stroke-width="2.5"/>
-                                    <!-- Tipografia LAMAFIA PUB -->
                                     <rect x="44" y="130" width="232" height="44" rx="10" fill="#0b0b0b"/>
                                     <rect x="108" y="168" width="104" height="36" rx="10" fill="#0b0b0b"/>
                                     <text x="160" y="163" text-anchor="middle" fill="#e5d6b3" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="900" letter-spacing="1.5">LAMAFIA</text>
@@ -1682,7 +1676,7 @@
                         </div>
                         <select id="equipe-cartinhas-filtro" onchange="renderizarListaCartinhasEquipe()" class="px-3 py-1.5 rounded-xl bg-[#1a1a1a] border border-[#f4f1ea]/20 text-xs font-bold text-[#f4f1ea] outline-none">
                             <option value="TODOS">Todos os status</option>
-                            <option value="disponivel">Disponíveis</option>
+                            <option value="disponivel">Disponíveis (Prioridade)</option>
                             <option value="apadrinhada">Apadrinhadas</option>
                             <option value="entregue">Presente Recebido</option>
                         </select>
@@ -2587,7 +2581,7 @@
             window.open(url, '_blank', 'noopener,noreferrer');
         }
 
-        /* 6. Baralho Empilhado de Cartinhas (Natal na Quebrada Fundão) */
+        /* 6. Baralho Empilhado de Cartinhas (Natal na Quebrada Fundão — Prioridade nas Disponíveis) */
         const cartinhasNatal = [
             {
                 id: 1,
@@ -2801,9 +2795,19 @@
             }
         ];
 
-        let filtroCartinhasAtual = 'todas';
+        // Inicia mostrando direto as cartinhas que faltam (prioridade máxima)
+        let filtroCartinhasAtual = 'disponiveis';
         let indiceCartinhaAtual = 0;
         let toqueInicioX = 0;
+
+        function ordenarCartinhasComPrioridade(lista) {
+            return [...lista].sort((a, b) => {
+                const aDisp = a.status === 'disponivel' ? 0 : 1;
+                const bDisp = b.status === 'disponivel' ? 0 : 1;
+                if (aDisp !== bDisp) return aDisp - bDisp;
+                return Number(a.id) - Number(b.id);
+            });
+        }
 
         function salvarCartinhasLocal() {
             try {
@@ -2845,11 +2849,12 @@
         }
 
         function obterCartinhasFiltradas() {
-            return cartinhasNatal.filter((c) => {
+            const filtradas = cartinhasNatal.filter((c) => {
                 if (filtroCartinhasAtual === 'disponiveis') return c.status === 'disponivel';
                 if (filtroCartinhasAtual === 'apadrinhadas') return c.status === 'apadrinhada' || c.status === 'entregue';
                 return true;
             });
+            return ordenarCartinhasComPrioridade(filtradas);
         }
 
         function definirFiltroCartinhas(novoFiltro) {
@@ -2866,6 +2871,16 @@
         }
 
         function selecionarCartinhaPorId(id) {
+            const cartinhaAlvo = cartinhasNatal.find((item) => item.id === Number(id));
+            if (cartinhaAlvo) {
+                const estaDisponivel = cartinhaAlvo.status === 'disponivel';
+                if (estaDisponivel && filtroCartinhasAtual === 'apadrinhadas') {
+                    filtroCartinhasAtual = 'disponiveis';
+                } else if (!estaDisponivel && filtroCartinhasAtual === 'disponiveis') {
+                    filtroCartinhasAtual = 'todas';
+                }
+            }
+
             let lista = obterCartinhasFiltradas();
             let idx = lista.findIndex((item) => item.id === Number(id));
             if (idx === -1) {
@@ -2884,10 +2899,15 @@
             const apadrinhadas = cartinhasNatal.filter((c) => c.status === 'apadrinhada' || c.status === 'entregue').length;
             const disponiveis = total - apadrinhadas;
 
+            // Se todas já foram apadrinhadas e o filtro ainda estava em 'disponiveis', exibe todas
+            if (disponiveis === 0 && filtroCartinhasAtual === 'disponiveis') {
+                filtroCartinhasAtual = 'todas';
+            }
+
             const mapa = {
+                disponiveis: { el: document.getElementById('filtro-cart-disponiveis'), label: `🔥 Faltam Apadrinhar (${disponiveis})` },
                 todas: { el: document.getElementById('filtro-cart-todas'), label: `Todas (${total})` },
-                disponiveis: { el: document.getElementById('filtro-cart-disponiveis'), label: `🟢 Disponíveis (${disponiveis})` },
-                apadrinhadas: { el: document.getElementById('filtro-cart-apadrinhadas'), label: `⭐ Apadrinhadas (${apadrinhadas})` }
+                apadrinhadas: { el: document.getElementById('filtro-cart-apadrinhadas'), label: `⭐ Já Apadrinhadas (${apadrinhadas})` }
             };
 
             Object.keys(mapa).forEach((key) => {
@@ -2910,7 +2930,7 @@
             if (barraEl) barraEl.style.width = `${Math.max(pct, 4)}%`;
             if (subEl) {
                 subEl.innerHTML = disponiveis > 0
-                    ? `Faltam <strong class="text-[#f4f1ea]">${disponiveis} criança${disponiveis > 1 ? 's' : ''}</strong> esperando um padrinho ou madrinha.`
+                    ? `Faltam apenas <strong class="text-[#d4a13b]">${disponiveis} criança${disponiveis > 1 ? 's' : ''}</strong> para fechar 100%!`
                     : `🎉 <strong class="text-[#6cb37b]">Todas as cartinhas foram apadrinhadas!</strong>`;
             }
         }
@@ -2918,10 +2938,10 @@
         function gerarHtmlCartinhaLateral(c, direcao, rotacaoClasse) {
             const isApadrinhada = c.status === 'apadrinhada' || c.status === 'entregue';
             return `
-                <button type="button" onclick="navegarCartinha(${direcao})" class="w-full text-left rounded-2xl p-4 bg-[#161616] hover:bg-[#1d1d1d] border ${isApadrinhada ? 'border-[#3c6e47]/45 opacity-60' : 'border-[#f4f1ea]/14 hover:border-[#d4a13b]/55 opacity-80'} hover:opacity-100 transform ${rotacaoClasse} scale-95 transition-all duration-300 cursor-pointer">
+                <button type="button" onclick="navegarCartinha(${direcao})" class="w-full text-left rounded-2xl p-4 bg-[#161616] hover:bg-[#1d1d1d] border ${isApadrinhada ? 'border-[#3c6e47]/45 opacity-60' : 'border-[#d4a13b]/35 hover:border-[#d4a13b]/75 opacity-85'} hover:opacity-100 transform ${rotacaoClasse} scale-95 transition-all duration-300 cursor-pointer">
                     <div class="flex items-center justify-between gap-2 mb-2">
                         <span class="text-[10px] font-extrabold uppercase tracking-wider ${isApadrinhada ? 'text-[#6cb37b]' : 'text-[#d4a13b]'}">
-                            ${isApadrinhada ? '🔒 Indisponível' : '● Disponível'}
+                            ${isApadrinhada ? '⭐ Já Apadrinhada' : '🔥 Falta Apadrinhar'}
                         </span>
                         <span class="font-marker text-[10px] text-[#b5b0a6]">#${c.numero}</span>
                     </div>
@@ -2955,16 +2975,16 @@
 
             if (dispEl) {
                 if (disponiveis.length === 0) {
-                    dispEl.innerHTML = `<span class="text-[11px] text-[#6cb37b] font-bold">🎉 Todas as crianças já foram apadrinhadas!</span>`;
+                    dispEl.innerHTML = `<span class="text-xs text-[#6cb37b] font-bold">🎉 Todas as crianças já foram apadrinhadas!</span>`;
                 } else {
                     dispEl.innerHTML = disponiveis.map((item) => {
                         const ativa = item.id === idAtivo;
                         const cls = ativa
-                            ? 'bg-[#d4a13b] text-[#0b0b0b] border-[#f4f1ea]'
-                            : 'bg-[#1a1a1a] text-[#f4f1ea] border-[#3c6e47]/50 hover:border-[#d4a13b]';
+                            ? 'bg-[#d4a13b] text-[#0b0b0b] border-[#f4f1ea] shadow-md'
+                            : 'bg-[#1a1a1a] text-[#f4f1ea] border-[#d4a13b]/55 hover:bg-[#d4a13b]/20 hover:border-[#d4a13b]';
                         return `
-                            <button type="button" onclick="selecionarCartinhaPorId(${item.id})" class="px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer ${cls}">
-                                🟢 #${item.numero} ${escaparHtml(item.nome)}
+                            <button type="button" onclick="selecionarCartinhaPorId(${item.id})" class="px-3 py-1.5 rounded-lg border text-xs font-extrabold transition-colors cursor-pointer ${cls}">
+                                🎁 #${item.numero} ${escaparHtml(item.nome)} (${escaparHtml(item.idade)})
                             </button>
                         `;
                     }).join('');
@@ -2979,10 +2999,10 @@
                         const ativa = item.id === idAtivo;
                         const cls = ativa
                             ? 'bg-[#3c6e47] text-[#f4f1ea] border-[#f4f1ea]'
-                            : 'bg-[#141414] text-[#6cb37b] border-[#3c6e47]/45 hover:border-[#6cb37b] opacity-85';
+                            : 'bg-[#141414] text-[#6cb37b] border-[#3c6e47]/45 hover:border-[#6cb37b] opacity-80';
                         return `
-                            <button type="button" onclick="selecionarCartinhaPorId(${item.id})" class="px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer ${cls}">
-                                🔒 #${item.numero} ${escaparHtml(item.nome)}
+                            <button type="button" onclick="selecionarCartinhaPorId(${item.id})" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer ${cls}">
+                                ✓ #${item.numero} ${escaparHtml(item.nome)}
                             </button>
                         `;
                     }).join('');
@@ -3024,12 +3044,12 @@
 
             // Cartinha principal (centro)
             cardEl.innerHTML = `
-                <article class="cartinha-ativa-anim lambe-tape rounded-2xl p-5 sm:p-6 flex flex-col justify-between min-h-[305px] border shadow-2xl ${isApadrinhada ? 'bg-[#101010] border-[#3c6e47]/65' : 'bg-[#1a1a1a] border-[#d4a13b]/55'}">
+                <article class="cartinha-ativa-anim lambe-tape rounded-2xl p-5 sm:p-6 flex flex-col justify-between min-h-[305px] border shadow-2xl ${isApadrinhada ? 'bg-[#101010] border-[#3c6e47]/65' : 'bg-[#1a1a1a] border-[#d4a13b]/70'}">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3 pt-1">
                             ${isApadrinhada
-                                ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#3c6e47] text-[#f4f1ea] text-[10px] font-extrabold uppercase tracking-wider">🔒 Indisponível • Apadrinhada</span>`
-                                : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#3c6e47]/25 border border-[#3c6e47] text-[#6cb37b] text-[10px] font-extrabold uppercase tracking-wider">● Disponível</span>`
+                                ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#3c6e47] text-[#f4f1ea] text-[10px] font-extrabold uppercase tracking-wider">⭐ Já Apadrinhada</span>`
+                                : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#c25934]/30 border border-[#c25934] text-[#e07b58] text-[10px] font-extrabold uppercase tracking-wider">🔥 Falta Apadrinhar • Prioridade</span>`
                             }
                             <span class="font-marker text-xs text-[#d4a13b] tracking-wider">#CARTINHA ${c.numero}</span>
                         </div>
@@ -3062,10 +3082,10 @@
                     <div class="pt-3.5 border-t border-[#f4f1ea]/12">
                         ${isApadrinhada
                             ? `<div class="w-full py-3 px-4 rounded-xl bg-[#3c6e47]/25 border border-[#3c6e47] text-center text-xs font-extrabold text-[#6cb37b] uppercase tracking-wider">
-                                 🔒 Criança já apadrinhada (Indisponível)
+                                 ✓ Criança já apadrinhada
                                </div>`
                             : `<button type="button" onclick="abrirModalApadrinhar(${c.id})" class="w-full py-3.5 px-4 rounded-xl bg-[#d4a13b] hover:bg-[#be8e30] text-[#0b0b0b] font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2">
-                                 <span>🎁 Apadrinhar esta cartinha</span>
+                                 <span>🎁 Apadrinhar esta cartinha agora</span>
                                </button>`
                         }
                     </div>
@@ -3085,7 +3105,7 @@
                 }
             }
 
-            // Atualiza as duas listas separadas: Disponíveis x Indisponíveis
+            // Atualiza as duas listas separadas: Disponíveis (Prioridade) x Já Apadrinhadas
             renderizarListasStatusCartinhas(c.id);
         }
 
@@ -3387,7 +3407,7 @@
 
             if (!container) return;
 
-            const filtradas = cartinhasNatal.filter((c) => {
+            const filtradas = ordenarCartinhasComPrioridade(cartinhasNatal).filter((c) => {
                 const okSt = filtroStatus === 'TODOS' || c.status === filtroStatus;
                 const okBusca = !termo || [
                     c.numero,
@@ -3421,7 +3441,7 @@
                     ? 'Presente Recebido'
                     : st === 'apadrinhada'
                         ? 'Apadrinhada'
-                        : 'Disponível';
+                        : 'Disponível (Falta)';
 
                 const whatsLimpo = String(c.padrinho_whats || '').replace(/\D/g, '');
                 const wppPadUrl = whatsLimpo
@@ -3444,7 +3464,7 @@
                                    <p class="text-xs text-[#b5b0a6]">
                                      <strong>Presente:</strong> ${escaparHtml(c.presente_escolhido || '-')} • <strong>Entrega:</strong> ${escaparHtml(c.forma_entrega || '-')}
                                    </p>`
-                                : `<p class="text-xs text-[#b5b0a6] italic">Aguardando padrinho ou madrinha.</p>`
+                                : `<p class="text-xs text-[#d4a13b] italic">Prioridade: aguardando padrinho ou madrinha.</p>`
                             }
                         </div>
 
@@ -3468,7 +3488,7 @@
 
         function exportarCSVCartinhas() {
             const cabecalho = ['Numero', 'Crianca', 'Idade', 'Status', 'Padrinho/Madrinha', 'WhatsApp', 'Presente', 'Forma de Entrega', 'Tamanhos'];
-            const linhas = cartinhasNatal.map((c) => [
+            const linhas = ordenarCartinhasComPrioridade(cartinhasNatal).map((c) => [
                 c.numero,
                 c.nome,
                 c.idade,
