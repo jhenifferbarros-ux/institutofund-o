@@ -445,7 +445,7 @@
 
                         <div class="flex flex-wrap items-center gap-3 sm:gap-4">
                             <a href="#natal-fundao" class="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-full bg-[#3c6e47] hover:bg-[#2f5838] text-[#f4f1ea] border border-[#6cb37b]/50 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors">
-                                <span>🎄 Adotar Cartinhas Restantes</span>
+                                <span>🎉 Cartinhas 100% Apadrinhadas</span>
                                 <span>↓</span>
                             </a>
                             <a href="#contato" onclick="ativarAba('doar')" class="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-full bg-[#d4a13b] hover:bg-[#be8e30] text-[#0b0b0b] font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors">
@@ -475,46 +475,46 @@
                         <div>
                             <div class="flex flex-wrap items-center gap-2 mb-2.5">
                                 <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3c6e47]/30 border border-[#3c6e47] text-[#6cb37b] text-[11px] font-extrabold uppercase tracking-widest">
-                                    <span>🎄 NATAL NA QUEBRADA FUNDÃO • RETA FINAL</span>
+                                    <span>🎄 NATAL NA QUEBRADA FUNDÃO • META BATIDA</span>
                                 </span>
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#c25934]/25 border border-[#c25934] text-[#e07b58] text-[11px] font-extrabold uppercase tracking-wider">
-                                    <span>🔥 PRIORIDADE: CARTINHAS QUE FALTAM NO TOPO</span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d4a13b]/25 border border-[#d4a13b] text-[#d4a13b] text-[11px] font-extrabold uppercase tracking-wider">
+                                    <span>👑 100% APADRINHADAS! OBRIGADO, QUEBRADA!</span>
                                 </span>
                             </div>
                             <h2 class="font-anton text-3xl sm:text-4xl lg:text-5xl text-[#f4f1ea] uppercase tracking-wide leading-none">
-                                ADOTE AS CARTINHAS QUE <span class="font-marker text-[#d4a13b] grifo-ochre tracking-normal text-[0.86em]">FALTAM</span>
+                                TODAS AS CARTINHAS FORAM <span class="font-marker text-[#d4a13b] grifo-ochre tracking-normal text-[0.86em]">ADOTADAS!</span>
                             </h2>
                             <p class="text-xs sm:text-sm text-[#b5b0a6] mt-2.5 max-w-xl leading-relaxed">
-                                A maioria das cartinhas já foi apadrinhada! Colocamos as <strong class="text-[#f4f1ea]">crianças que ainda aguardam padrinhos logo no início</strong> para darmos prioridade. <strong class="text-[#d4a13b]">Não precisa ser o item mais caro:</strong> roupas, calçados, brinquedos e outros mimos também fazem a alegria deles!
+                                <strong class="text-[#6cb37b]">Gratidão eterna a cada padrinho e madrinha!</strong> Todas as 21 cartinhas das nossas crianças já foram 100% apadrinhadas. Agora estamos na reta final arrecadando <strong class="text-[#d4a13b]">brinquedos extras e comidas/lanches</strong> para atender toda a comunidade no dia 20/12!
                             </p>
                         </div>
 
                         <!-- Termômetro de Natal -->
-                        <div class="w-full lg:w-72 p-3.5 rounded-xl bg-[#1a1a1a] border border-[#f4f1ea]/12 shrink-0">
+                        <div class="w-full lg:w-72 p-3.5 rounded-xl bg-[#1a1a1a] border border-[#3c6e47]/55 shrink-0">
                             <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider mb-1.5">
                                 <span class="text-[#d4a13b]">Termômetro de Natal</span>
-                                <span id="termometro-texto" class="text-[#f4f1ea]">0 / 21 apadrinhadas</span>
+                                <span id="termometro-texto" class="text-[#6cb37b]">21 / 21 apadrinhadas</span>
                             </div>
                             <div class="w-full h-2.5 rounded-full bg-[#0b0b0b] border border-[#f4f1ea]/10 overflow-hidden">
-                                <div id="termometro-barra" class="h-full bg-gradient-to-r from-[#3c6e47] to-[#d4a13b] rounded-full transition-all duration-500" style="width: 4%;"></div>
+                                <div id="termometro-barra" class="h-full bg-gradient-to-r from-[#3c6e47] to-[#d4a13b] rounded-full transition-all duration-500" style="width: 100%;"></div>
                             </div>
                             <p id="termometro-sub" class="text-[11px] text-[#b5b0a6] mt-1.5">
-                                Faltam <strong class="text-[#f4f1ea]">21 crianças</strong> esperando um padrinho ou madrinha.
+                                🎉 <strong class="text-[#6cb37b]">100% concluído!</strong> Todas as 21 crianças já têm padrinho ou madrinha.
                             </p>
                         </div>
                     </div>
 
-                    <!-- Barra de Filtros + Controles (Prioridade nas Disponíveis Primeiro) -->
+                    <!-- Barra de Filtros + Controles -->
                     <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" id="filtro-cart-disponiveis" onclick="definirFiltroCartinhas('disponiveis')" class="px-3.5 py-1.5 rounded-full bg-[#d4a13b] text-[#0b0b0b] text-[11px] font-extrabold uppercase tracking-wider cursor-pointer transition-colors">
-                                🔥 Faltam Apadrinhar (21)
+                            <button type="button" id="filtro-cart-disponiveis" onclick="definirFiltroCartinhas('disponiveis')" class="px-3.5 py-1.5 rounded-full bg-[#1a1a1a] hover:bg-[#242424] text-[#f4f1ea] border border-[#f4f1ea]/15 text-[11px] font-extrabold uppercase tracking-wider cursor-pointer transition-colors">
+                                🔥 Faltam Apadrinhar (0)
                             </button>
-                            <button type="button" id="filtro-cart-todas" onclick="definirFiltroCartinhas('todas')" class="px-3.5 py-1.5 rounded-full bg-[#1a1a1a] hover:bg-[#242424] text-[#f4f1ea] border border-[#f4f1ea]/15 text-[11px] font-extrabold uppercase tracking-wider cursor-pointer transition-colors">
+                            <button type="button" id="filtro-cart-todas" onclick="definirFiltroCartinhas('todas')" class="px-3.5 py-1.5 rounded-full bg-[#d4a13b] text-[#0b0b0b] text-[11px] font-extrabold uppercase tracking-wider cursor-pointer transition-colors">
                                 Todas (21)
                             </button>
                             <button type="button" id="filtro-cart-apadrinhadas" onclick="definirFiltroCartinhas('apadrinhadas')" class="px-3.5 py-1.5 rounded-full bg-[#1a1a1a] hover:bg-[#242424] text-[#f4f1ea] border border-[#f4f1ea]/15 text-[11px] font-extrabold uppercase tracking-wider cursor-pointer transition-colors">
-                                ⭐ Já Apadrinhadas (0)
+                                ⭐ Já Apadrinhadas (21)
                             </button>
                         </div>
 
@@ -544,34 +544,34 @@
 
                             <!-- Prévia Próxima Cartinha (Desktop) -->
                             <div id="deck-card-next" class="hidden lg:block lg:col-span-3"></div>
-                        </div>
-                    </div>
-
-                    <!-- Índice Visual Compacto: Prioridade (Faltam Apadrinhar) em Destaque no Topo + Já Apadrinhadas Abaixo -->
+                    <!-- Índice Visual Compacto -->
                     <div class="mt-5 pt-4 border-t border-[#f4f1ea]/10 space-y-4">
-                        <!-- Lista de Crianças Disponíveis (Prioridade Máxima) -->
-                        <div class="p-4 rounded-xl bg-[#0b0b0b]/80 border-2 border-[#d4a13b]/55">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                <span class="text-xs font-extrabold uppercase tracking-wider text-[#d4a13b]">
-                                    🔥 PRIORIDADE • Crianças que Ainda Faltam Ser Apadrinhadas (Clique para abrir)
+                        <!-- Lista de Crianças Disponíveis -->
+                        <div class="p-4 rounded-xl bg-[#0b0b0b]/80 border border-[#3c6e47]/55">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-[#6cb37b]">
+                                    🎉 Meta 100% Batida • Todas as Cartinhas Foram Apadrinhadas!
                                 </span>
-                                <span id="qtd-mini-disponiveis" class="px-2.5 py-0.5 rounded-full bg-[#d4a13b] text-[#0b0b0b] text-[11px] font-extrabold">
-                                    21
+                                <span id="qtd-mini-disponiveis" class="px-2.5 py-0.5 rounded-full bg-[#3c6e47] text-[#f4f1ea] text-[11px] font-extrabold">
+                                    0
                                 </span>
                             </div>
-                            <div id="lista-mini-disponiveis" class="flex flex-wrap gap-2">
-                                <!-- Gerado via JS -->
+                            <div id="lista-mini-disponiveis" class="flex flex-wrap items-center justify-between gap-3">
+                                <span class="text-xs text-[#f4f1ea]/90">Quer continuar somando? Doe brinquedos extras, comidas ou bebidas para o dia 20/12!</span>
+                                <a href="#contato" onclick="ativarAba('doar')" class="px-3.5 py-1.5 rounded-full bg-[#d4a13b] hover:bg-[#be8e30] text-[#0b0b0b] text-[11px] font-extrabold uppercase tracking-wider transition-colors">
+                                    🧸 Doar Brinquedos / Comidas →
+                                </a>
                             </div>
                         </div>
 
-                        <!-- Lista de Crianças Já Apadrinhadas (Indisponíveis) -->
+                        <!-- Lista de Crianças Já Apadrinhadas -->
                         <div class="p-3.5 rounded-xl bg-[#0b0b0b]/55 border border-[#f4f1ea]/12">
                             <div class="flex items-center justify-between gap-2 mb-2.5">
                                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#6cb37b]">
-                                    ⭐ Já Apadrinhadas (Concluídas — Obrigado aos Padrinhos!)
+                                    ⭐ 21 Cartinhas Apadrinhadas (Clique para ver a cartinha)
                                 </span>
                                 <span id="qtd-mini-indisponiveis" class="px-2 py-0.5 rounded-full bg-[#3c6e47]/30 text-[#6cb37b] text-[10px] font-extrabold">
-                                    0
+                                    21
                                 </span>
                             </div>
                             <div id="lista-mini-indisponiveis" class="flex flex-wrap gap-1.5">
@@ -888,12 +888,12 @@
                                 <p class="text-xs sm:text-sm text-[#b5b0a6] font-medium leading-relaxed mb-4">
                                     Batalha de rima, pocket shows com artistas locais, alimentação comunitária, distribuição de brinquedos extras para as outras crianças da comunidade, cestas básicas e apadrinhamento das cartinhas.
                                 </p>
-                                <a href="#natal-fundao" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#d4a13b] hover:bg-[#be8e30] text-[#0b0b0b] font-extrabold text-xs uppercase tracking-wider transition-colors mb-2.5">
-                                    <span>🎁 Adotar Cartinhas Restantes</span>
+                                <a href="#natal-fundao" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#3c6e47] hover:bg-[#2f5838] text-[#f4f1ea] font-extrabold text-xs uppercase tracking-wider transition-colors mb-2.5">
+                                    <span>🎉 Ver Cartinhas 100% Apadrinhadas</span>
                                     <span>↑</span>
                                 </a>
-                                <a href="#contato" onclick="ativarAba('doar')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1a1a1a] hover:bg-[#242424] border border-[#f4f1ea]/18 text-[#f4f1ea] font-extrabold text-xs uppercase tracking-wider transition-colors">
-                                    <span>Confirmar Apoio no Formulário</span>
+                                <a href="#contato" onclick="ativarAba('doar')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#d4a13b] hover:bg-[#be8e30] text-[#0b0b0b] font-extrabold text-xs uppercase tracking-wider transition-colors">
+                                    <span>🧸 Doar Brinquedos Extras ou Comidas</span>
                                     <span>↓</span>
                                 </a>
                             </div>
@@ -1715,10 +1715,14 @@
         const WHATSAPP_OFICIAL_NUM = '5511914800323';
         const STORAGE_KEY_CARTINHAS = 'instituto_fundao_cartinhas_v1';
         const STORAGE_KEY_INSCRICOES = 'instituto_fundao_inscricoes_v1';
-        const SUPABASE_URL = 'https://xyzcompany.supabase.co';
-        const SUPABASE_ANON_KEY = 'public-anon-key';
-        const SUPABASE_INSCRICOES_ENDPOINT = `${SUPABASE_URL}/rest/v1/inscricoes_artistas`;
-        const SUPABASE_CARTINHAS_ENDPOINT = `${SUPABASE_URL}/rest/v1/cartinhas_natal`;
+        const SUPABASE_URL = '';
+        const SUPABASE_ANON_KEY = '';
+        const SUPABASE_INSCRICOES_ENDPOINT = SUPABASE_URL ? `${SUPABASE_URL}/rest/v1/inscricoes_artistas` : '';
+        const SUPABASE_CARTINHAS_ENDPOINT = SUPABASE_URL ? `${SUPABASE_URL}/rest/v1/cartinhas_natal` : '';
+
+        function isSupabaseConfigurado() {
+            return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY && !SUPABASE_URL.includes('xyzcompany.supabase.co'));
+        }
 
         function getSupabaseHeaders(preferHeader) {
             const headers = {
@@ -2108,7 +2112,7 @@
             window.open(url, '_blank', 'noopener,noreferrer');
         }
 
-        /* 6. Baralho Empilhado de Cartinhas (Natal na Quebrada Fundão — Prioridade nas Disponíveis) */
+        /* 6. Baralho Empilhado de Cartinhas (Natal na Quebrada Fundão — 100% Apadrinhadas) */
         const cartinhasNatal = [
             {
                 id: 1,
@@ -2118,7 +2122,7 @@
                 carta: '"Oi papai Noel, eu sou o Caleb, tenho 9 anos e queria ganhar uma chuteira porque é o meu sonho ter uma chuteira, porque eu gosto muito de futebol e queria ganhar para poder jogar bastante"',
                 tags: ['⚽ Chuteira', '👕 Roupas', '👟 Tênis / Sapato', '🧸 Brinquedos'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 2,
@@ -2128,7 +2132,7 @@
                 carta: '"Querido papai Noel, eu gosto muito de bisicleta, e queria ter uma igual meus amigos, porque quase todos tem, mas eu também gosto de boneca e maquiagem e também vou gostar muito de ganhar"',
                 tags: ['🚲 Bicicleta', '🎀 Boneca', '💄 Maquiagem', '👕 Roupas', '👟 Calçado', '🧸 Brinquedos'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 3,
@@ -2138,7 +2142,7 @@
                 carta: '"Eu quero uma motinha ou uma fantasia do homem aranha pra mim brincar"',
                 tags: ['🏍️ Motinha', '🕷️ Fantasia Homem-Aranha', '👕 Roupas', '👟 Calçado', '🧸 Brinquedos'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 4,
@@ -2148,7 +2152,7 @@
                 carta: '"Eu queria muito ganhar um celular porque eu nunca tive, mas se for muito caro eu também gosto de bola"',
                 tags: ['📱 Celular', '⚽ Bola', '👕 Roupas', '👟 Tênis / Sapato', '🧸 Jogos / Brinquedos'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 5,
@@ -2158,7 +2162,7 @@
                 carta: '"Papai Noel eu queria ganhar muito uma biclicleta porque eu gosto muito, ou uma bola que também gosto bastante"',
                 tags: ['🚲 Bicicleta', '⚽ Bola', '👕 Roupas', '👟 Calçado', '🧸 Brinquedos'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 6,
@@ -2168,7 +2172,7 @@
                 carta: '"Oi papai noel, tudo bem? Meu nome é Jean e o que eu quero é uma bicicleta porque vou andar de bicicleta com os meus amigos, ou um carrinho de controle remoto"',
                 tags: ['🚲 Bicicleta', '🏎️ Carrinho controle remoto', '👕 Roupas', '👟 Calçado', '🧸 Brinquedos'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 7,
@@ -2178,7 +2182,7 @@
                 carta: '"Oi, sou o Pablo i queria uma bicicleta ou uma bola"',
                 tags: ['🚲 Bicicleta', '⚽ Bola', '👕 Roupas', '👟 Calçado', '🧸 Brinquedos'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 8,
@@ -2188,7 +2192,7 @@
                 carta: '"Oi papai Noel eu quero uma piçiqleta para anda cou os meos amigo. Ou uma bola da pellalty"',
                 tags: ['🚲 Bicicleta', '⚽ Bola Penalty', '👕 Roupas', '👟 Calçado', '🧸 Brinquedos'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 9,
@@ -2198,7 +2202,7 @@
                 carta: '"Oi, eu sou o Pedro queria uma bibliciqueta ou uma arma de brincar. Eu queria esses pra andar na rua com os meus amigos"',
                 tags: ['🚲 Bicicleta', '🧸 Brinquedos', '👕 Roupas', '👟 Calçado'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 10,
@@ -2208,7 +2212,7 @@
                 carta: '"Oi eu sou o joão e gueria uma biciclera ou uma arsovate de brinquedo ou um isgueite"',
                 tags: ['🚲 Bicicleta', '🛹 Skate', '🧸 Brinquedos', '👕 Roupas', '👟 Calçado'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 11,
@@ -2218,7 +2222,7 @@
                 carta: '"Oi eu sou o Samuel e eu queria uma bicicleta para andar com meus amigos, ou um carrinho de controle remoto"',
                 tags: ['🚲 Bicicleta', '🏎️ Carrinho controle remoto', '👕 Roupas', '👟 Calçado', '🧸 Brinquedos'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 12,
@@ -2228,7 +2232,7 @@
                 carta: '"Eu quero uma bike ou uma mototizada porque eu gosto bastante e roubaram a minha bike, mas também gosto bastante de bola de futebol"',
                 tags: ['🚲 Bike', '⚽ Bola de futebol', '👕 Roupas', '👟 Tênis / Sapato', '🧸 Brinquedos'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 13,
@@ -2238,7 +2242,7 @@
                 carta: '"Eu gosto de brinacar, e ai eu queria um robô de brinquedo ou um carinho de controle remoto porque eu gosto de robô"',
                 tags: ['🤖 Robô', '🏎️ Carrinho controle remoto', '👕 Roupas', '👟 Calçado', '🧸 Brinquedos'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 14,
@@ -2248,7 +2252,7 @@
                 carta: '"Oi papai Noel eu sou o Theo e meu sonho é ter uma bicicleta pa anda com meu irmão Jean, ou um carrinho de controle remoto"',
                 tags: ['🚲 Bicicleta', '🏎️ Carrinho controle remoto', '👕 Roupas', '👟 Calçado', '🧸 Brinquedos'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 15,
@@ -2258,7 +2262,7 @@
                 carta: '"Querido papai noel, me chamo Ana Maria tenho 8 anos e me comportei muito bem esse ano. Nesse Natal, eu queria muito ganhar uma boneca ou roupas bem bonitas para brincar e passear com os meus amigos."',
                 tags: ['🎀 Boneca', '👕 Roupas (Tam. 8)', '👟 Tênis (31)', '🧸 Brinquedos'],
                 tamanhos: 'Camisa 8 • Calça 8 • Blusa 8 • Tênis 31',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 16,
@@ -2268,7 +2272,7 @@
                 carta: '"Querido papai Noel eu quero de presente um: 1 - um carrinho de controle remoto; 2 - uma camiseta do Corinthians. Beijos Yuri"',
                 tags: ['🏎️ Carrinho controle remoto', '🖤 Camiseta do Corinthians', '👟 Calçado (37/38)', '👕 Roupas', '🧸 Brinquedos'],
                 tamanhos: 'Calçado 37/38',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 17,
@@ -2278,7 +2282,7 @@
                 carta: '"Oi papai Noel meu nome é Davi Guilherme e eu queria ganhar um robo de brinquedo que vira carrinho (vermelho e azul)"',
                 tags: ['🤖 Robô que vira carrinho (vermelho e azul)', '👕 Roupas', '👟 Calçado', '🧸 Brinquedos'],
                 tamanhos: '',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 18,
@@ -2288,7 +2292,7 @@
                 carta: '"Opção 1: Conjunto preto da Gaviões • Opção 2: Celular. Eu espero que o senhor consiga me dá ☆"',
                 tags: ['🖤 Conjunto preto da Gaviões', '📱 Celular', '👕 Camisa (16)', '👟 Tênis (40)', '⚽ Bola / Acessórios'],
                 tamanhos: 'Camisa 16 • Tênis 40',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 19,
@@ -2298,7 +2302,7 @@
                 carta: '"Oi papai Noel meu nome é Alicia Fernanda eu tenho 9 anos eu queria muito ganhar um celular ou uma boneca da Katlen do Grupo dos Rosa. Muito obrigada"',
                 tags: ['🎀 Boneca Katlen (Grupo dos Rosa)', '📱 Celular', '👕 Roupa (Tam. 12)', '👟 Sapato (33)', '🧸 Brinquedos'],
                 tamanhos: 'Roupa 12 • Sapato 33',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 20,
@@ -2308,7 +2312,7 @@
                 carta: '"Oi Papai Noel, meu nome é Emanuelly Sophia, tenho 10 anos. Eu gostaria de ganhar uma Bebê reborn para brincar com minha tia ou um patins número 36. Deus abençoe muito."',
                 tags: ['👶 Bebê Reborn', '🛼 Patins (36)', '👕 Roupa (Tam. 14)', '👟 Sapato (35)', '🧸 Brinquedos'],
                 tamanhos: 'Roupa 14 • Sapato 35',
-                status: 'disponivel'
+                status: 'apadrinhada'
             },
             {
                 id: 21,
@@ -2318,12 +2322,12 @@
                 carta: '"Oi papai noel eu sou o João Luca, tenho 6 anos. Como ainda não sei escrever minha mamãe escreveu pra mim. Desenhei para você papai noel algumas coisas que são meus sonhos, e se você puder me dar algum deles ficarei muito muito feliz. Porque eu vou poder brincar com minhas irmãs, queria muito poder ter um tablete, ou uma pista hot wheels, ou um patins numero 33, ou o que Deus me abençoar. TE AMO PAPAI NOEL"',
                 tags: ['🏎️ Pista Hot Wheels', '🛼 Patins (33)', '📚 Tablet', '👕 Roupa (Tam. 10)', '👟 Sapato (32/33)'],
                 tamanhos: 'Roupa 10 • Sapato 32/33',
-                status: 'disponivel'
+                status: 'apadrinhada'
             }
         ];
 
-        // Inicia mostrando direto as cartinhas que faltam (prioridade máxima)
-        let filtroCartinhasAtual = 'disponiveis';
+        // Inicia exibindo todas as cartinhas já apadrinhadas
+        let filtroCartinhasAtual = 'todas';
         let indiceCartinhaAtual = 0;
         let toqueInicioX = 0;
 
@@ -2362,7 +2366,7 @@
                 lista.forEach((row) => {
                     const local = cartinhasNatal.find((c) => c.id === Number(row.id));
                     if (local) {
-                        local.status = row.status || 'disponivel';
+                        local.status = (row.status === 'entregue') ? 'entregue' : 'apadrinhada';
                         local.padrinho_nome = row.padrinho_nome || '';
                         local.padrinho_whats = row.padrinho_whats || '';
                         local.presente_escolhido = row.presente_escolhido || '';
@@ -2502,7 +2506,12 @@
 
             if (dispEl) {
                 if (disponiveis.length === 0) {
-                    dispEl.innerHTML = `<span class="text-xs text-[#6cb37b] font-bold">🎉 Todas as crianças já foram apadrinhadas!</span>`;
+                    dispEl.innerHTML = `
+                        <span class="text-xs text-[#f4f1ea]/90">Quer continuar somando? Doe brinquedos extras, comidas ou bebidas para o dia 20/12!</span>
+                        <a href="#contato" onclick="ativarAba('doar')" class="px-3.5 py-1.5 rounded-full bg-[#d4a13b] hover:bg-[#be8e30] text-[#0b0b0b] text-[11px] font-extrabold uppercase tracking-wider transition-colors">
+                            🧸 Doar Brinquedos / Comidas →
+                        </a>
+                    `;
                 } else {
                     dispEl.innerHTML = disponiveis.map((item) => {
                         const ativa = item.id === idAtivo;
@@ -2640,6 +2649,21 @@
             const dot = document.getElementById('cartinhas-cloud-dot');
             const badge = document.getElementById('cartinhas-cloud-badge');
 
+            if (!isSupabaseConfigurado()) {
+                carregarCartinhasLocal();
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-[#6cb37b] shrink-0';
+                if (badge) {
+                    badge.className = 'text-xs font-extrabold text-[#6cb37b] uppercase tracking-wider';
+                    badge.textContent = 'Armazenamento Local Ativo';
+                }
+                if (mostrarFeedback) {
+                    mostrarAvisoCartinhasEquipe('✓ Lista de cartinhas atualizada!');
+                }
+                renderizarDeckCartinhas();
+                renderizarListaCartinhasEquipe();
+                return;
+            }
+
             try {
                 const resposta = await fetch(`${SUPABASE_CARTINHAS_ENDPOINT}?select=*&order=id.asc`, {
                     method: 'GET',
@@ -2678,7 +2702,6 @@
                     mostrarAvisoCartinhasEquipe('✓ Lista de cartinhas sincronizada com a nuvem!');
                 }
             } catch (erro) {
-                console.error('Erro ao carregar cartinhas do Supabase:', erro);
                 carregarCartinhasLocal();
 
                 if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-[#d4a13b] shrink-0';
@@ -2777,49 +2800,53 @@
             let salvoNuvem = false;
             let detalheErro = '';
 
-            try {
-                const respPatch = await fetch(`${SUPABASE_CARTINHAS_ENDPOINT}?id=eq.${encodeURIComponent(id)}`, {
-                    method: 'PATCH',
-                    headers: getSupabaseHeaders('return=representation'),
-                    body: JSON.stringify(payloadAtualizacao)
-                });
-
-                if (!respPatch.ok) {
-                    const txt = await respPatch.text();
-                    throw new Error(`PATCH HTTP ${respPatch.status}: ${txt}`);
-                }
-
-                const linhasAtualizadas = await respPatch.json();
-                if (Array.isArray(linhasAtualizadas) && linhasAtualizadas.length > 0) {
-                    salvoNuvem = true;
-                } else {
-                    const respUpsert = await fetch(SUPABASE_CARTINHAS_ENDPOINT, {
-                        method: 'POST',
-                        headers: getSupabaseHeaders('resolution=merge-duplicates,return=representation'),
-                        body: JSON.stringify({
-                            id: c.id,
-                            numero: c.numero,
-                            nome: c.nome,
-                            idade: c.idade,
-                            tamanhos: c.tamanhos || '',
-                            ...payloadAtualizacao
-                        })
+            if (isSupabaseConfigurado()) {
+                try {
+                    const respPatch = await fetch(`${SUPABASE_CARTINHAS_ENDPOINT}?id=eq.${encodeURIComponent(id)}`, {
+                        method: 'PATCH',
+                        headers: getSupabaseHeaders('return=representation'),
+                        body: JSON.stringify(payloadAtualizacao)
                     });
 
-                    if (!respUpsert.ok) {
-                        const txtUp = await respUpsert.text();
-                        throw new Error(`POST HTTP ${respUpsert.status}: ${txtUp}`);
+                    if (!respPatch.ok) {
+                        const txt = await respPatch.text();
+                        throw new Error(`PATCH HTTP ${respPatch.status}: ${txt}`);
                     }
-                    salvoNuvem = true;
+
+                    const linhasAtualizadas = await respPatch.json();
+                    if (Array.isArray(linhasAtualizadas) && linhasAtualizadas.length > 0) {
+                        salvoNuvem = true;
+                    } else {
+                        const respUpsert = await fetch(SUPABASE_CARTINHAS_ENDPOINT, {
+                            method: 'POST',
+                            headers: getSupabaseHeaders('resolution=merge-duplicates,return=representation'),
+                            body: JSON.stringify({
+                                id: c.id,
+                                numero: c.numero,
+                                nome: c.nome,
+                                idade: c.idade,
+                                tamanhos: c.tamanhos || '',
+                                ...payloadAtualizacao
+                            })
+                        });
+
+                        if (!respUpsert.ok) {
+                            const txtUp = await respUpsert.text();
+                            throw new Error(`POST HTTP ${respUpsert.status}: ${txtUp}`);
+                        }
+                        salvoNuvem = true;
+                    }
+                } catch (erro) {
+                    detalheErro = erro.message || 'Erro de conexão';
                 }
-            } catch (erro) {
-                console.error('Erro ao salvar apadrinhamento no Supabase:', erro);
-                detalheErro = erro.message || 'Erro de conexão';
             }
 
             const cloudMsg = document.getElementById('apadrinhar-cloud-msg');
             if (cloudMsg) {
-                if (salvoNuvem) {
+                if (!isSupabaseConfigurado()) {
+                    cloudMsg.className = 'text-[11px] font-bold text-[#6cb37b] mt-2';
+                    cloudMsg.textContent = '✓ Reserva salva! Clique abaixo para confirmar pelo WhatsApp oficial.';
+                } else if (salvoNuvem) {
                     cloudMsg.className = 'text-[11px] font-bold text-[#6cb37b] mt-2';
                     cloudMsg.textContent = '✓ Reserva salva na nuvem! Já está visível para todos os acessos.';
                 } else {
@@ -2898,6 +2925,11 @@
                     updated_at: new Date().toISOString()
                 };
 
+            if (!isSupabaseConfigurado()) {
+                mostrarAvisoCartinhasEquipe(`✓ Cartinha #${c.numero} (${c.nome}) atualizada para "${novoStatus}".`);
+                return;
+            }
+
             try {
                 const resposta = await fetch(`${SUPABASE_CARTINHAS_ENDPOINT}?id=eq.${encodeURIComponent(id)}`, {
                     method: 'PATCH',
@@ -2916,7 +2948,6 @@
                         : 'Apadrinhada';
                 mostrarAvisoCartinhasEquipe(`✓ Cartinha #${c.numero} (${c.nome}) atualizada para "${labelStatus}" na nuvem.`);
             } catch (erro) {
-                console.error('Erro ao atualizar cartinha no Supabase:', erro);
                 mostrarAvisoCartinhasEquipe('⚠️ Status atualizado localmente, mas houve falha ao sincronizar na nuvem.');
             }
         }
