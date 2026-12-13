@@ -2861,8 +2861,14 @@
 
                     <div class="pt-3.5 border-t border-[#f4f1ea]/12">
                         ${isApadrinhada
-                            ? `<div class="w-full py-3 px-4 rounded-xl bg-[#3c6e47]/25 border border-[#3c6e47] text-center text-xs font-extrabold text-[#6cb37b] uppercase tracking-wider">
-                                 ✓ Criança já apadrinhada
+                            ? `<div class="w-full py-3 px-4 rounded-xl bg-[#3c6e47]/25 border border-[#3c6e47] text-center space-y-1">
+                                 <span class="block text-xs font-extrabold text-[#6cb37b] uppercase tracking-wider">
+                                   ✓ Criança já apadrinhada ${c.padrinho_nome ? `por ${escaparHtml(c.padrinho_nome)}` : ''}
+                                 </span>
+                                 ${c.presente_escolhido
+                                     ? `<span class="block text-[11px] font-semibold text-[#f4f1ea]/85">🎁 Presente: ${escaparHtml(c.presente_escolhido)}</span>`
+                                     : ''
+                                 }
                                </div>`
                             : `<button type="button" onclick="abrirModalApadrinhar(${c.id})" class="w-full py-3.5 px-4 rounded-xl bg-[#d4a13b] hover:bg-[#be8e30] text-[#0b0b0b] font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2">
                                  <span>🎁 Apadrinhar esta cartinha agora</span>
@@ -2941,25 +2947,25 @@
                     badge.className = 'text-xs font-extrabold text-[#6cb37b] uppercase tracking-wider';
                     badge.textContent = 'Cartinhas Conectadas na Nuvem';
                 }
-
-                if (mostrarFeedback) {
-                    mostrarAvisoCartinhasEquipe('✓ Lista de cartinhas sincronizada com a nuvem!');
-                }
-            } catch (erro) {
-                carregarCartinhasLocal();
-
-                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-[#d4a13b] shrink-0';
-                if (badge) {
-                    badge.className = 'text-xs font-extrabold text-[#d4a13b] uppercase tracking-wider';
-                    badge.textContent = 'Modo Offline • Cache Local';
-                }
-
-                if (mostrarFeedback) {
-                    mostrarAvisoCartinhasEquipe(`⚠️ Falha ao sincronizar com a nuvem (${erro.message}).`);
-                }
-            } finally {
-                renderizarDeckCartinhas();
-                renderizarListaCartinhasEquipe();
+        function carregarCartinhasLocal() {
+            try {
+                const salvo = localStorage.getItem(STORAGE_KEY_CARTINHAS);
+                if (!salvo) return;
+                const lista = JSON.parse(salvo);
+                if (!Array.isArray(lista)) return;
+                lista.forEach((row) => {
+                    const local = cartinhasNatal.find((c) => c.id === Number(row.id));
+                    if (local) {
+                        local.status = row.status || local.status || 'apadrinhada';
+                        if (row.padrinho_nome) local.padrinho_nome = row.padrinho_nome;
+                        if (row.padrinho_whats) local.padrinho_whats = row.padrinho_whats;
+                        if (row.presente_escolhido) local.presente_escolhido = row.presente_escolhido;
+                        if (row.forma_entrega) local.forma_entrega = row.forma_entrega;
+                        if (row.tamanhos) local.tamanhos = row.tamanhos;
+                    }
+                });
+            } catch (err) {
+                console.error('Erro ao carregar cartinhas do cache local:', err);
             }
         }
 
@@ -3140,6 +3146,20 @@
             setTimeout(() => box.classList.add('hidden'), 4500);
         }
 
+        function editarDadosPadrinhoEquipe(id) {
+            const c = cartinhasNatal.find((item) => item.id === Number(id));
+            if (!c) return;
+            abrirModalApadrinhar(c.id);
+            const nomeEl = document.getElementById('pad-nome');
+            const whatsEl = document.getElementById('pad-whats');
+            const presEl = document.getElementById('pad-presente');
+            const entEl = document.getElementById('pad-entrega');
+            if (nomeEl) nomeEl.value = c.padrinho_nome || '';
+            if (whatsEl) whatsEl.value = c.padrinho_whats || '';
+            if (presEl) presEl.value = c.presente_escolhido || '';
+            if (entEl && c.forma_entrega) entEl.value = c.forma_entrega;
+        }
+
         async function alterarStatusCartinha(id, novoStatus) {
             const c = cartinhasNatal.find((item) => item.id === Number(id));
             if (!c) return;
@@ -3266,7 +3286,7 @@
                                    <p class="text-xs text-[#b5b0a6]">
                                      <strong>Presente:</strong> ${escaparHtml(c.presente_escolhido || '-')} • <strong>Entrega:</strong> ${escaparHtml(c.forma_entrega || '-')}
                                    </p>`
-                                : `<p class="text-xs text-[#d4a13b] italic">Prioridade: aguardando padrinho ou madrinha.</p>`
+                                : `<p class="text-xs text-[#d4a13b] italic">Apadrinhada (clique em "Editar Padrinho" para registrar nome e presente).</p>`
                             }
                         </div>
 
@@ -3276,6 +3296,9 @@
                                 <option value="apadrinhada" ${st === 'apadrinhada' ? 'selected' : ''}>Apadrinhada</option>
                                 <option value="entregue" ${st === 'entregue' ? 'selected' : ''}>Presente Recebido ✓</option>
                             </select>
+                            <button type="button" onclick="editarDadosPadrinhoEquipe(${c.id})" class="px-3 py-1.5 rounded-lg bg-[#d4a13b] hover:bg-[#be8e30] text-[#0b0b0b] text-xs font-extrabold text-center cursor-pointer">
+                                ✏️ Editar Padrinho
+                            </button>
                             ${wppPadUrl
                                 ? `<a href="${wppPadUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#3c6e47] hover:bg-[#2f5838] text-[#f4f1ea] text-xs font-bold text-center">
                                      WhatsApp Padrinho ↗
