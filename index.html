@@ -1959,13 +1959,15 @@
         const WHATSAPP_OFICIAL_NUM = '5511914800323';
         const STORAGE_KEY_CARTINHAS = 'instituto_fundao_cartinhas_v1';
         const STORAGE_KEY_INSCRICOES = 'instituto_fundao_inscricoes_v1';
-        const SUPABASE_URL = '';
-        const SUPABASE_ANON_KEY = '';
-        const SUPABASE_INSCRICOES_ENDPOINT = SUPABASE_URL ? `${SUPABASE_URL}/rest/v1/inscricoes_artistas` : '';
-        const SUPABASE_CARTINHAS_ENDPOINT = SUPABASE_URL ? `${SUPABASE_URL}/rest/v1/cartinhas_natal` : '';
+        const SUPABASE_URL = 'https://iocamaeufehjqzfrqbcg.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_UrcUcryPAeU52G7diM_53w_87mub4NY';
+        const SUPABASE_INSCRICOES_ENDPOINT = `${SUPABASE_URL}/rest/v1/inscricoes_artistas`;
+        const SUPABASE_CARTINHAS_ENDPOINT = `${SUPABASE_URL}/rest/v1/cartinhas_natal`;
+
+        let inscricoesCloudCache = [];
 
         function isSupabaseConfigurado() {
-            return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY && !SUPABASE_URL.includes('xyzcompany.supabase.co'));
+            return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
         }
 
         function getSupabaseHeaders(preferHeader) {
@@ -2024,72 +2026,72 @@
             }
             reiniciarTimerHero();
         }
+        async function registrarInscricaoArtista(event) {
+            event.preventDefault();
+            const nome = document.getElementById('art-nome').value.trim();
+            const categoria = document.getElementById('art-categoria').value;
+            const bairro = document.getElementById('art-bairro').value.trim();
+            const whats = document.getElementById('art-whats').value.trim();
+            const insta = document.getElementById('art-insta').value.trim();
+            const bio = document.getElementById('art-bio').value.trim();
+            const btn = document.getElementById('btn-enviar-artista');
 
-        function reiniciarTimerHero() {
-            if (timerHero) clearInterval(timerHero);
-            timerHero = setInterval(() => {
-                mudarSlideHero(slideHeroAtual + 1);
-            }, 6000);
-        }
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span>⏳ Enviando...</span>';
+            }
 
-        /* Abas do Formulário de Contato Oficial */
-        function ativarAba(tipo) {
-            const config = {
-                doar: {
-                    valor: 'Doar / Apoiar',
-                    desc: 'Envie sua intenção de doação (brinquedos, cestas básicas ou apoio financeiro) diretamente para o <strong>canal oficial do Instituto Fundão</strong>.',
-                    label: 'Como deseja apoiar? *',
-                    placeholder: 'Ex: Doação de brinquedos, cestas básicas ou cota solidária',
-                    cor: 'bg-[#a63a3a]'
-                },
-                patrocinar: {
-                    valor: 'Patrocinar Marca',
-                    desc: 'Associe sua empresa ou comércio ao <strong>Instituto Fundão</strong> com visibilidade no site, redes sociais e eventos em Itapevi.',
-                    label: 'Qual cota ou apoio sua empresa busca? *',
-                    placeholder: 'Ex: Cota Coroa, Cota Quebrada ou apoio estrutural',
-                    cor: 'bg-[#d4a13b] text-[#0b0b0b]'
-                },
-                voluntario: {
-                    valor: 'Voluntariado / Parceria',
-                    desc: 'Some como voluntário(a), coletivo parceiro ou profissional nas ações culturais e sociais do <strong>Instituto Fundão</strong>.',
-                    label: 'Área de atuação ou parceria *',
-                    placeholder: 'Ex: Produção de evento, recreação infantil, fotografia ou parceria local',
-                    cor: 'bg-[#3c6e47]'
-                }
+            const novaInscricao = {
+                nome,
+                categoria,
+                bairro,
+                whats,
+                insta,
+                bio,
+                status: 'Pendente',
+                created_at: new Date().toISOString()
             };
 
-            const sel = config[tipo] || config.doar;
-            const inputAba = document.getElementById('aba-selecionada');
-            const descEl = document.getElementById('descricao-aba');
-            const labelEl = document.getElementById('label-detalhe');
-            const detalheEl = document.getElementById('form-detalhe');
+            try {
+                const atuais = JSON.parse(localStorage.getItem(STORAGE_KEY_INSCRICOES) || '[]');
+                atuais.unshift({ id: Date.now(), ...novaInscricao });
+                localStorage.setItem(STORAGE_KEY_INSCRICOES, JSON.stringify(atuais));
+            } catch (e) {
+                console.error(e);
+            }
 
-            if (inputAba) inputAba.value = sel.valor;
-            if (descEl) descEl.innerHTML = sel.desc;
-            if (labelEl) labelEl.textContent = sel.label;
-            if (detalheEl) detalheEl.placeholder = sel.placeholder;
-
-            ['doar', 'patrocinar', 'voluntario'].forEach((k) => {
-                const btn = document.getElementById(`tab-${k}`);
-                if (!btn) return;
-                if (k === tipo) {
-                    btn.className = `py-2.5 px-5 rounded-full ${config[k].cor} font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer`;
-                } else {
-                    btn.className = 'py-2.5 px-5 rounded-full bg-[#1a1a1a] hover:bg-[#242424] text-[#f4f1ea] border border-[#f4f1ea]/20 font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer';
+            if (isSupabaseConfigurado()) {
+                try {
+                    await fetch(SUPABASE_INSCRICOES_ENDPOINT, {
+                        method: 'POST',
+                        headers: getSupabaseHeaders('return=representation'),
+                        body: JSON.stringify(novaInscricao)
+                    });
+                } catch (e) {
+                    console.error('Erro ao salvar inscrição no Supabase:', e);
                 }
-            });
-        }
+            }
 
-        /* Modal Inscrição de Artistas */
-        function abrirModalArtista() {
-            const modal = document.getElementById('modal-artista');
+            const msg = [
+                'Salve, Instituto Fundão! 🎤👑',
+                'Acabei de enviar minha *Inscrição de Artista* pelo site oficial:',
+                '',
+                `*Nome Artístico:* ${nome}`,
+                `*Categoria:* ${categoria}`,
+                `*Bairro/Cidade:* ${bairro}`,
+                `*Instagram:* ${insta}`,
+                `*WhatsApp:* ${whats}`,
+                bio ? `*Release:* ${bio}` : ''
+            ].filter(Boolean).join('\n');
+
+            const linkWpp = document.getElementById('artista-wpp-link');
             const feedback = document.getElementById('artista-feedback');
-            const form = document.getElementById('form-inscricao-artista');
-            if (feedback) feedback.classList.add('hidden');
-            if (form) form.reset();
-            if (modal) {
-                modal.classList.remove('hidden');
-                document.body.style.overflow = 'hidden';
+            if (linkWpp) linkWpp.href = `https://wa.me/${WHATSAPP_OFICIAL_NUM}?text=${encodeURIComponent(msg)}`;
+            if (feedback) feedback.classList.remove('hidden');
+
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<span>Enviar Inscrição</span><span>✓</span>';
             }
         }
 
@@ -2186,84 +2188,128 @@
                 if (erro) erro.classList.add('hidden');
                 document.getElementById('equipe-login-box')?.classList.add('hidden');
                 document.getElementById('equipe-dashboard-box')?.classList.remove('hidden');
-                renderizarListaInscricoes();
-                renderizarListaCartinhasEquipe();
+                carregarInscricoesNuvem();
+                carregarCartinhasNuvem(false);
             } else if (erro) {
                 erro.classList.remove('hidden');
             }
         }
+        async function carregarInscricoesNuvem() {
+            const dot = document.getElementById('cloud-status-dot');
+            const badge = document.getElementById('cloud-status-badge');
 
-        function sairEquipe() {
-            document.getElementById('equipe-dashboard-box')?.classList.add('hidden');
-            document.getElementById('equipe-login-box')?.classList.remove('hidden');
-            const input = document.getElementById('equipe-pin-input');
-            if (input) input.value = '';
-        }
-
-        function alternarAbaEquipe(aba) {
-            const abaArt = document.getElementById('equipe-aba-artistas');
-            const abaCart = document.getElementById('equipe-aba-cartinhas');
-            const btnArt = document.getElementById('btn-aba-eq-artistas');
-            const btnCart = document.getElementById('btn-aba-eq-cartinhas');
-
-            if (aba === 'cartinhas') {
-                abaArt?.classList.add('hidden');
-                abaCart?.classList.remove('hidden');
-                if (btnCart) btnCart.className = 'px-4 py-2 rounded-full bg-[#d4a13b] text-[#0b0b0b] text-xs font-extrabold uppercase tracking-wider cursor-pointer transition-colors';
-                if (btnArt) btnArt.className = 'px-4 py-2 rounded-full bg-[#1a1a1a] hover:bg-[#242424] text-[#f4f1ea] border border-[#f4f1ea]/15 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition-colors';
-                renderizarListaCartinhasEquipe();
-            } else {
-                abaCart?.classList.add('hidden');
-                abaArt?.classList.remove('hidden');
-                if (btnArt) btnArt.className = 'px-4 py-2 rounded-full bg-[#d4a13b] text-[#0b0b0b] text-xs font-extrabold uppercase tracking-wider cursor-pointer transition-colors';
-                if (btnCart) btnCart.className = 'px-4 py-2 rounded-full bg-[#1a1a1a] hover:bg-[#242424] text-[#f4f1ea] border border-[#f4f1ea]/15 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition-colors';
-                renderizarListaInscricoes();
+            if (isSupabaseConfigurado()) {
+                try {
+                    const resp = await fetch(`${SUPABASE_INSCRICOES_ENDPOINT}?select=*&order=created_at.desc`, {
+                        method: 'GET',
+                        cache: 'no-store',
+                        headers: getSupabaseHeaders()
+                    });
+                    if (resp.ok) {
+                        const dados = await resp.json();
+                        if (Array.isArray(dados)) {
+                            inscricoesCloudCache = dados;
+                            localStorage.setItem(STORAGE_KEY_INSCRICOES, JSON.stringify(dados));
+                            if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-[#6cb37b] shrink-0';
+                            if (badge) {
+                                badge.className = 'text-xs font-extrabold text-[#6cb37b] uppercase tracking-wider';
+                                badge.textContent = 'Conectado ao Banco na Nuvem';
+                            }
+                        }
+                    }
+                } catch (e) {
+                    if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-[#d4a13b] shrink-0';
+                    if (badge) {
+                        badge.className = 'text-xs font-extrabold text-[#d4a13b] uppercase tracking-wider';
+                        badge.textContent = 'Modo Local (Offline)';
+                    }
+                }
             }
-        }
-
-        function carregarInscricoesNuvem() {
             renderizarListaInscricoes();
         }
 
         function limparCacheLocal() {
             localStorage.removeItem(STORAGE_KEY_INSCRICOES);
-            renderizarListaInscricoes();
+            localStorage.removeItem(STORAGE_KEY_CARTINHAS);
+            carregarInscricoesNuvem();
+            carregarCartinhasNuvem(true);
         }
 
-        function copiarResumoInscricoes() {}
-        function exportarCSVInscricoes() {}
+        function copiarResumoInscricoes() {
+            const lista = inscricoesCloudCache.length ? inscricoesCloudCache : JSON.parse(localStorage.getItem(STORAGE_KEY_INSCRICOES) || '[]');
+            const texto = lista.map((i, idx) => `${idx + 1}. ${i.nome} (${i.categoria}) - ${i.bairro} | ${i.insta} | ${i.whats}`).join('\n');
+            const ta = document.createElement('textarea');
+            ta.value = texto || 'Nenhuma inscrição registrada.';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            const aviso = document.getElementById('equipe-aviso-acao');
+            if (aviso) {
+                aviso.textContent = '✓ Lista de inscrições copiada!';
+                aviso.classList.remove('hidden');
+                setTimeout(() => aviso.classList.add('hidden'), 3500);
+            }
+        }
+
+        function exportarCSVInscricoes() {
+            const lista = inscricoesCloudCache.length ? inscricoesCloudCache : JSON.parse(localStorage.getItem(STORAGE_KEY_INSCRICOES) || '[]');
+            const cab = ['Nome', 'Categoria', 'Bairro', 'WhatsApp', 'Instagram', 'Status', 'Release'];
+            const linhas = lista.map((i) => [i.nome, i.categoria, i.bairro, i.whats, i.insta, i.status || 'Pendente', i.bio || ''].map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(';'));
+            const csv = '\uFEFF' + [cab.join(';'), ...linhas].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'inscricoes-artistas-instituto-fundao.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
 
         function renderizarListaInscricoes() {
             const container = document.getElementById('equipe-lista-container');
             const contador = document.getElementById('equipe-contador');
+            const termo = (document.getElementById('equipe-busca-input')?.value || '').trim().toLowerCase();
+            const catFiltro = document.getElementById('equipe-filtro-categoria')?.value || 'TODOS';
+            const stFiltro = document.getElementById('equipe-filtro-status')?.value || 'TODOS';
             if (!container) return;
 
             let lista = [];
             try {
-                lista = JSON.parse(localStorage.getItem(STORAGE_KEY_INSCRICOES) || '[]');
+                lista = inscricoesCloudCache.length ? inscricoesCloudCache : JSON.parse(localStorage.getItem(STORAGE_KEY_INSCRICOES) || '[]');
             } catch (e) {
                 lista = [];
             }
 
-            if (contador) contador.textContent = `${lista.length} inscrições`;
+            const filtrada = lista.filter((item) => {
+                const okCat = catFiltro === 'TODOS' || item.categoria === catFiltro;
+                const okSt = stFiltro === 'TODOS' || (item.status || 'Pendente') === stFiltro;
+                const okBusca = !termo || [item.nome, item.bairro, item.insta, item.whats].some((c) => String(c || '').toLowerCase().includes(termo));
+                return okCat && okSt && okBusca;
+            });
 
-            if (lista.length === 0) {
+            if (contador) contador.textContent = `${filtrada.length} inscrições`;
+
+            if (filtrada.length === 0) {
                 container.innerHTML = `
                     <div class="p-8 rounded-2xl bg-[#1a1a1a] border border-[#f4f1ea]/12 text-center">
-                        <p class="font-anton text-xl text-[#f4f1ea] uppercase mb-1">Nenhuma inscrição registrada ainda</p>
-                        <p class="text-xs text-[#b5b0a6]">As inscrições enviadas pelo modal aparecerão aqui.</p>
+                        <p class="font-anton text-xl text-[#f4f1ea] uppercase mb-1">Nenhuma inscrição encontrada</p>
+                        <p class="text-xs text-[#b5b0a6]">As inscrições enviadas pelo modal ou salvas no Supabase aparecerão aqui.</p>
                     </div>
                 `;
                 return;
             }
 
-            container.innerHTML = lista.map((item) => `
+            container.innerHTML = filtrada.map((item) => `
                 <div class="p-4 rounded-xl bg-[#1a1a1a] border border-[#f4f1ea]/15">
                     <div class="flex items-center justify-between gap-2 mb-1">
                         <span class="font-anton text-lg text-[#f4f1ea] uppercase">${escaparHtml(item.nome)}</span>
                         <span class="px-2.5 py-0.5 rounded bg-[#644482] text-[#f4f1ea] text-[10px] font-extrabold uppercase">${escaparHtml(item.categoria)}</span>
                     </div>
                     <p class="text-xs text-[#b5b0a6]">${escaparHtml(item.bairro)} • ${escaparHtml(item.insta)} • ${escaparHtml(item.whats)}</p>
+                    ${item.bio ? `<p class="text-xs text-[#f4f1ea]/80 mt-1.5 italic">"${escaparHtml(item.bio)}"</p>` : ''}
                 </div>
             `).join('');
         }
@@ -2931,7 +2977,7 @@
                     dados.forEach((row) => {
                         const local = cartinhasNatal.find((c) => c.id === Number(row.id));
                         if (local) {
-                            local.status = row.status || 'disponivel';
+                            local.status = row.status || local.status || 'apadrinhada';
                             local.padrinho_nome = row.padrinho_nome || '';
                             local.padrinho_whats = row.padrinho_whats || '';
                             local.presente_escolhido = row.presente_escolhido || '';
