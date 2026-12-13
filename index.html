@@ -2026,6 +2026,73 @@
             }
             reiniciarTimerHero();
         }
+
+        function reiniciarTimerHero() {
+            if (timerHero) clearInterval(timerHero);
+            timerHero = setInterval(() => {
+                mudarSlideHero(slideHeroAtual + 1);
+            }, 6000);
+        }
+
+        function ativarAba(aba) {
+            const mapaAbas = {
+                doar: {
+                    valor: 'Doar / Apoiar',
+                    desc: 'Envie sua intenção de doação (brinquedos, cestas básicas ou apoio financeiro) diretamente para o <strong>canal oficial do Instituto Fundão</strong>.',
+                    label: 'Como deseja apoiar? *',
+                    placeholder: 'Ex: Doação de brinquedos, cestas básicas ou cota solidária',
+                    cor: 'bg-[#a63a3a]'
+                },
+                patrocinar: {
+                    valor: 'Patrocinar Marca',
+                    desc: 'Associe sua marca ou comércio local às ações e eventos culturais do <strong>Instituto Fundão</strong> em Itapevi.',
+                    label: 'Qual tipo de patrocínio ou cota tem interesse? *',
+                    placeholder: 'Ex: Patrocínio de estrutura, som, cestas ou apoio financeiro',
+                    cor: 'bg-[#d4a13b] text-[#0b0b0b]'
+                },
+                voluntario: {
+                    valor: 'Voluntariado / Parceria',
+                    desc: 'Participe da organização, mutirões comunitários ou proponha parcerias institucionais com o <strong>Instituto Fundão</strong>.',
+                    label: 'Como gostaria de atuar como voluntário(a) ou parceiro(a)? *',
+                    placeholder: 'Ex: Apoio na produção do evento, fotografia, logística ou jurídico',
+                    cor: 'bg-[#3c6e47]'
+                }
+            };
+
+            const cfg = mapaAbas[aba] || mapaAbas.doar;
+            const inputSel = document.getElementById('aba-selecionada');
+            const descEl = document.getElementById('descricao-aba');
+            const labelEl = document.getElementById('label-detalhe');
+            const detInput = document.getElementById('form-detalhe');
+
+            if (inputSel) inputSel.value = cfg.valor;
+            if (descEl) descEl.innerHTML = cfg.desc;
+            if (labelEl) labelEl.textContent = cfg.label;
+            if (detInput) detInput.placeholder = cfg.placeholder;
+
+            ['doar', 'patrocinar', 'voluntario'].forEach((k) => {
+                const tab = document.getElementById(`tab-${k}`);
+                if (!tab) return;
+                if (k === aba) {
+                    tab.className = `py-2.5 px-5 rounded-full ${mapaAbas[k].cor} font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer`;
+                } else {
+                    tab.className = 'py-2.5 px-5 rounded-full bg-[#1a1a1a] hover:bg-[#242424] text-[#f4f1ea] border border-[#f4f1ea]/20 font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer';
+                }
+            });
+        }
+
+        function abrirModalArtista() {
+            const modal = document.getElementById('modal-artista');
+            const feedback = document.getElementById('artista-feedback');
+            const form = document.getElementById('form-inscricao-artista');
+            if (feedback) feedback.classList.add('hidden');
+            if (form) form.reset();
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
         async function registrarInscricaoArtista(event) {
             event.preventDefault();
             const nome = document.getElementById('art-nome').value.trim();
@@ -2103,51 +2170,6 @@
             }
         }
 
-        function registrarInscricaoArtista(event) {
-            event.preventDefault();
-            const nome = document.getElementById('art-nome').value.trim();
-            const categoria = document.getElementById('art-categoria').value;
-            const bairro = document.getElementById('art-bairro').value.trim();
-            const whats = document.getElementById('art-whats').value.trim();
-            const insta = document.getElementById('art-insta').value.trim();
-            const bio = document.getElementById('art-bio').value.trim();
-
-            try {
-                const atuais = JSON.parse(localStorage.getItem(STORAGE_KEY_INSCRICOES) || '[]');
-                atuais.unshift({
-                    id: Date.now(),
-                    nome,
-                    categoria,
-                    bairro,
-                    whats,
-                    insta,
-                    bio,
-                    status: 'Pendente',
-                    created_at: new Date().toISOString()
-                });
-                localStorage.setItem(STORAGE_KEY_INSCRICOES, JSON.stringify(atuais));
-            } catch (e) {
-                console.error(e);
-            }
-
-            const msg = [
-                'Salve, Instituto Fundão! 🎤👑',
-                'Acabei de enviar minha *Inscrição de Artista* pelo site oficial:',
-                '',
-                `*Nome Artístico:* ${nome}`,
-                `*Categoria:* ${categoria}`,
-                `*Bairro/Cidade:* ${bairro}`,
-                `*Instagram:* ${insta}`,
-                `*WhatsApp:* ${whats}`,
-                bio ? `*Release:* ${bio}` : ''
-            ].filter(Boolean).join('\n');
-
-            const linkWpp = document.getElementById('artista-wpp-link');
-            const feedback = document.getElementById('artista-feedback');
-            if (linkWpp) linkWpp.href = `https://wa.me/${WHATSAPP_OFICIAL_NUM}?text=${encodeURIComponent(msg)}`;
-            if (feedback) feedback.classList.remove('hidden');
-        }
-
         /* Lightbox de Fotos */
         function fecharLightbox() {
             const modal = document.getElementById('lightbox-modal');
@@ -2188,11 +2210,45 @@
                 if (erro) erro.classList.add('hidden');
                 document.getElementById('equipe-login-box')?.classList.add('hidden');
                 document.getElementById('equipe-dashboard-box')?.classList.remove('hidden');
+                alternarAbaEquipe('artistas');
                 carregarInscricoesNuvem();
                 carregarCartinhasNuvem(false);
             } else if (erro) {
                 erro.classList.remove('hidden');
             }
+        }
+
+        function alternarAbaEquipe(aba) {
+            const boxArt = document.getElementById('equipe-aba-artistas');
+            const boxCart = document.getElementById('equipe-aba-cartinhas');
+            const btnArt = document.getElementById('btn-aba-eq-artistas');
+            const btnCart = document.getElementById('btn-aba-eq-cartinhas');
+
+            const ativoCls = 'px-4 py-2 rounded-full bg-[#d4a13b] text-[#0b0b0b] text-xs font-extrabold uppercase tracking-wider cursor-pointer transition-colors';
+            const inativoCls = 'px-4 py-2 rounded-full bg-[#1a1a1a] hover:bg-[#242424] text-[#f4f1ea] border border-[#f4f1ea]/15 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition-colors';
+
+            if (aba === 'cartinhas') {
+                boxArt?.classList.add('hidden');
+                boxCart?.classList.remove('hidden');
+                if (btnArt) btnArt.className = inativoCls;
+                if (btnCart) btnCart.className = ativoCls;
+                renderizarListaCartinhasEquipe();
+                carregarCartinhasNuvem(false);
+            } else {
+                boxCart?.classList.add('hidden');
+                boxArt?.classList.remove('hidden');
+                if (btnCart) btnCart.className = inativoCls;
+                if (btnArt) btnArt.className = ativoCls;
+                renderizarListaInscricoes();
+            }
+        }
+
+        function sairEquipe() {
+            const pinInput = document.getElementById('equipe-pin-input');
+            if (pinInput) pinInput.value = '';
+            document.getElementById('equipe-dashboard-box')?.classList.add('hidden');
+            document.getElementById('equipe-login-box')?.classList.remove('hidden');
+            fecharPainelEquipe();
         }
         async function carregarInscricoesNuvem() {
             const dot = document.getElementById('cloud-status-dot');
