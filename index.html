@@ -2947,6 +2947,22 @@
                     badge.className = 'text-xs font-extrabold text-[#6cb37b] uppercase tracking-wider';
                     badge.textContent = 'Cartinhas Conectadas na Nuvem';
                 }
+                if (mostrarFeedback) {
+                    mostrarAvisoCartinhasEquipe('✓ Cartinhas sincronizadas com a nuvem!');
+                }
+            } catch (erro) {
+                carregarCartinhasLocal();
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-[#d4a13b] shrink-0';
+                if (badge) {
+                    badge.className = 'text-xs font-extrabold text-[#d4a13b] uppercase tracking-wider';
+                    badge.textContent = 'Modo Local (Offline)';
+                }
+            }
+
+            renderizarDeckCartinhas();
+            renderizarListaCartinhasEquipe();
+        }
+
         function carregarCartinhasLocal() {
             try {
                 const salvo = localStorage.getItem(STORAGE_KEY_CARTINHAS);
